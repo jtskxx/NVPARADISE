@@ -1,0 +1,112 @@
+--- a/src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_tu102.c
++++ b/src/nvidia/src/kernel/gpu/gsp/arch/turing/kernel_gsp_tu102.c
+@@ -106,6 +106,83 @@
+ {
+     return (pGpu->idInfo.PCIDeviceID == CMP50_PC_CANARY_PCI_DEVICE_ID) &&
+            CMP50_PC_CANARY_PCI_SUBDEVICE_MATCHES(pGpu->idInfo.PCISubDeviceID);
++}
++
++/* NVParadise: optional early retrain for the measured PEX8747 topology.
++ * Derived from RomanKern89/cmp50hx-unlock, 3a5ccb87959d4a9756d268b1c841cb04bb4fac05.
++ * Keep every other topology and the default boot path unchanged.
++ */
++static NvBool
++s_cmp50RetrainPlxGen2(OBJGPU *pGpu)
++{
++    void *handle;
++    NvU32 requested = 0U;
++    NvU32 cap, gpuCap, portCap, i;
++    NvU16 flags, control, control2, status;
++
++    if (pGpu == NULL || !s_isCmp50ComputeUnlock(pGpu) ||
++        osReadRegistryDword(pGpu, "NVParadiseCmp50PlxGen2", &requested) != NV_OK ||
++        requested != 1U)
++        return NV_FALSE;
++
++    gpuCap = GPU_REG_RD32(pGpu, CMP50_PCIE_LINK_CAP);
++    if (gpuCap == 0xffffffffU || (gpuCap & 0xfU) < 2U ||
++        !pGpu->gpuClData.upstreamPort.addr.valid ||
++        pGpu->gpuClData.upstreamPort.addr.handle == NULL)
++        return NV_FALSE;
++
++    handle = pGpu->gpuClData.upstreamPort.addr.handle;
++    cap = pGpu->gpuClData.upstreamPort.PCIECapPtr;
++    /* Only the immediate PEX8747 downstream port, never a root/shared link. */
++    if (osPciReadDword(handle, 0U) != 0x874710b5U ||
++        cap < 0x40U || cap > 0xccU || (cap & 3U) != 0U)
++        return NV_FALSE;
++    flags = osPciReadWord(handle, cap + 2U);
++    portCap = osPciReadDword(handle, cap + 0xcU);
++    if (flags == 0xffffU || (flags & 0xfU) < 2U ||
++        ((flags >> 4) & 0xfU) != 6U ||
++        portCap == 0xffffffffU || (portCap & 0xfU) < 2U)
++        return NV_FALSE;
++
++    control = osPciReadWord(handle, cap + 0x10U);
++    status = osPciReadWord(handle, cap + 0x12U);
++    control2 = osPciReadWord(handle, cap + 0x30U);
++    if (control == 0xffffU || status == 0xffffU || control2 == 0xffffU ||
++        (status & 0xfU) == 0U || (status & 0x800U) != 0U ||
++        (control & 0x20U) != 0U)
++        return NV_FALSE;
++    if ((status & 0xfU) >= 2U)
++        return NV_TRUE;
++
++    /*
++     * Before GSP-RM starts, retrain only this card's downstream link.
++     * Word writes preserve the adjacent write-one-to-clear status bits.
++     */
++    osPciWriteWord(handle, cap + 0x30U, (NvU16)((control2 & ~0xfU) | 2U));
++    if ((osPciReadWord(handle, cap + 0x30U) & 0xfU) != 2U)
++        goto restore_target;
++    osPciWriteWord(handle, cap + 0x10U, (NvU16)(control | 0x20U));
++    for (i = 0U; i < 40U; i++)
++    {
++        osDelayUs(1000);
++        status = osPciReadWord(handle, cap + 0x12U);
++        if (status == 0xffffU)
++            break;
++        if ((status & 0x800U) == 0U && (status & 0xfU) >= 2U)
++        {
++            NV_PRINTF(LEVEL_INFO, "CMP50_PLX_GEN2: early PEX8747 retrain completed\n");
++            return NV_TRUE;
++        }
++    }
++
++restore_target:
++    /* Gen2 is optional: restore the original target and retain compute init. */
++    osPciWriteWord(handle, cap + 0x30U, control2);
++    if (osPciReadWord(handle, cap + 0x30U) != control2)
++        NV_PRINTF(LEVEL_ERROR, "CMP50_PLX_GEN2: target restoration unconfirmed\n");
++    else
++        NV_PRINTF(LEVEL_ERROR, "CMP50_PLX_GEN2: early retrain unconfirmed; target restored\n");
++    return NV_FALSE;
+ }
+ 
+ static void
+@@ -1399,6 +1476,7 @@
+                   postWprHi, postWprLo, postSpeed0, postSpeed1,
+                   postPlm, postResetPlm);
+         s_cmp50ApplyGen2Policy(pGpu, "post-booter");
++        (void)s_cmp50RetrainPlxGen2(pGpu);
+     }
+ 
+     // Send init RPCs necessary for GSP-RM booting, before creating OBJGPU.
+--- a/kernel-open/nvidia/nv-reg.h
++++ b/kernel-open/nvidia/nv-reg.h
+@@ -1031,6 +1031,7 @@
+ NV_DEFINE_REG_ENTRY(__NV_ENABLE_PCIE_GEN3, 0);
+ NV_DEFINE_REG_ENTRY(__NV_ENABLE_MSI, 1);
+ NV_DEFINE_REG_ENTRY(__NV_ENABLE_STREAM_MEMOPS, 0);
++NV_DEFINE_REG_ENTRY(NVParadiseCmp50PlxGen2, 0);
+ NV_DEFINE_REG_ENTRY(__NV_RM_PROFILING_ADMIN_ONLY_PARAMETER, 1);
+ NV_DEFINE_REG_ENTRY(__NV_PRESERVE_VIDEO_MEMORY_ALLOCATIONS,
+                     NV_REG_PRESERVE_VIDEO_MEMORY_ALLOCATIONS_AUTO);
+@@ -1100,6 +1101,7 @@
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_VMALLOC_HEAP_MAX_SIZE),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_IGNORE_MMIO_CHECK),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_ENABLE_STREAM_MEMOPS),
++    NV_DEFINE_PARAMS_TABLE_ENTRY(NVParadiseCmp50PlxGen2),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_ENABLE_USER_NUMA_MANAGEMENT),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_NVLINK_DISABLE),
+     NV_DEFINE_PARAMS_TABLE_ENTRY_CUSTOM_NAME(__NV_RM_PROFILING_ADMIN_ONLY,

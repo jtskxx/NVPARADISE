@@ -1,0 +1,18 @@
+--- a/kernel-open/nvidia/nv.c
++++ b/kernel-open/nvidia/nv.c
+@@ -1523,6 +1523,15 @@
+                       nvl->minor_num);
+         rc = -EIO;
+         goto failed_release_irq;
++    }
++
++    if (nv->pci_info.device_id == 0x20C2)
++    {
++        nv->flags |= NV_FLAG_PERSISTENT_SW_STATE;
++    }
++    else if (nv->pci_info.device_id == 0x2082)
++    {
++        nv->flags |= NV_FLAG_PERSISTENT_SW_STATE;
+     }
+ 
+     /* Generate and cache the UUID for future callers */

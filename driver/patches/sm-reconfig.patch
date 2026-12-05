@@ -1,0 +1,420 @@
+--- a/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
++++ b/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
+@@ -4810,6 +4810,367 @@
+ }
+ 
+ static NV_STATUS
++_kgspCmpUnlockerSmStage(OBJGPU *pGpu, NvU32 mode)
++{
++    if (mode == 3)
++    {
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG stock FLR control enabled\n");
++        return NV_OK;
++    }
++
++    if (mode == 2)
++    {
++        static const NvU32 iffStream[20] =
++        {
++            0x0820043dU, 0x00000001U,
++            0x0820353dU, 0x00000000U,
++            0x0820693dU, 0x00000000U,
++            0x0820763dU, 0x00000000U,
++            0x0820767dU, 0x00000000U,
++            0x082076bdU, 0x00000000U,
++            0x082076fdU, 0x00000000U,
++            0x0820777dU, 0x00000000U,
++            0x082077fdU, 0x00000002U,
++            0x0820043dU, 0x00000001U
++        };
++        NvU32 iffIndex;
++        NvBool iffOk = NV_TRUE;
++
++        if (GPU_REG_RD32(pGpu, 0x00820000U) != 0xe0040000U ||
++            GPU_REG_RD32(pGpu, 0x00820084U) != 0x00000000U ||
++            GPU_REG_RD32(pGpu, 0x00820088U) != 0x00000000U)
++        {
++            iffOk = NV_FALSE;
++        }
++
++        if (iffOk)
++        {
++            GPU_REG_WR32(pGpu, 0x00820040U, 0x00000001U);
++            if (GPU_REG_RD32(pGpu, 0x00820040U) != 0x00000001U)
++                iffOk = NV_FALSE;
++        }
++
++        if (iffOk)
++        {
++            GPU_REG_WR32(pGpu, 0x00820088U, 0x00000000U);
++            if (GPU_REG_RD32(pGpu, 0x00820088U) != 0x00000000U)
++                iffOk = NV_FALSE;
++        }
++
++        for (iffIndex = 0; iffIndex < 20 && iffOk; iffIndex++)
++        {
++            NvU32 row = 488 + iffIndex;
++            NvU32 poll;
++            NvU32 request;
++
++            GPU_REG_WR32(pGpu, 0x00820004U, row);
++            if (GPU_REG_RD32(pGpu, 0x00820004U) != row)
++            {
++                iffOk = NV_FALSE;
++                break;
++            }
++
++            GPU_REG_WR32(pGpu, 0x0082000cU, iffStream[iffIndex]);
++            if (GPU_REG_RD32(pGpu, 0x0082000cU) != 0x00000000U)
++            {
++                iffOk = NV_FALSE;
++                break;
++            }
++
++            GPU_REG_WR32(pGpu, 0x00820088U, 0x00000001U);
++            for (poll = 0; poll < 500; poll++)
++            {
++                request = GPU_REG_RD32(pGpu, 0x00820088U);
++                if (request == 0x00000000U)
++                    break;
++                if (request != 0x00000001U)
++                {
++                    iffOk = NV_FALSE;
++                    break;
++                }
++                osDelayUs(100);
++            }
++
++            if (request != 0x00000000U)
++                iffOk = NV_FALSE;
++            if (!iffOk)
++                break;
++        }
++
++        if (iffOk &&
++            (GPU_REG_RD32(pGpu, 0x00820000U) != 0xe0040000U ||
++             GPU_REG_RD32(pGpu, 0x00820084U) != 0x00000000U ||
++             GPU_REG_RD32(pGpu, 0x00820088U) != 0x00000000U))
++        {
++            iffOk = NV_FALSE;
++        }
++
++        if (!iffOk)
++        {
++            NV_PRINTF(LEVEL_ERROR,
++                      "SEC2_DEBUG: SM-RECONFIG 126 failed at index %u\n",
++                      iffIndex);
++            return NV_ERR_GENERIC;
++        }
++
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG 126 stream staged\n");
++    }
++
++    return NV_OK;
++}
++
++static NV_STATUS
++_kgspCmpUnlockerSmApplyFlr(OBJGPU *pGpu)
++{
++    KernelBif *pKernelBif = GPU_GET_KERNEL_BIF(pGpu);
++    NV_STATUS status;
++
++    if (pKernelBif == NULL)
++        return NV_ERR_OBJECT_NOT_FOUND;
++
++    status = kbifDoFunctionLevelReset_HAL(pGpu, pKernelBif);
++    NV_PRINTF(LEVEL_ERROR,
++              "SEC2_DEBUG: SM-RECONFIG 126 supported FLR status=0x%x\n",
++              status);
++    return status;
++}
++
++static NV_STATUS
++_kgspCmpUnlockerSmApplyGpcRecovery(OBJGPU *pGpu, NvU32 mode)
++{
++    static const NvU32 reconfigReg[8] =
++    {
++        0x00820788U, 0x0082078cU, 0x00820790U, 0x00820794U,
++        0x00820798U, 0x0082079cU, 0x00820b94U, 0x00820b90U
++    };
++    NvU32 before[8];
++    NvU32 opt[8];
++    NvU32 override[8];
++    NvU32 recovery[8];
++    NvU32 disabled;
++    NvU32 defective;
++    NvU32 plm;
++    NvU32 gpc;
++
++    disabled = GPU_REG_RD32(pGpu, 0x00820350U);
++    defective = GPU_REG_RD32(pGpu, 0x008205c4U);
++    plm = GPU_REG_RD32(pGpu, 0x008200d8U);
++    if (((disabled | defective) & ~0xffU) != 0 || plm != 0xffffffffU)
++    {
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG skipped: invalid masks or closed PLM "
++                  "disabled=0x%08x defective=0x%08x plm=0x%08x\n",
++                  disabled, defective, plm);
++        return mode == 2 ? NV_ERR_GENERIC : NV_ERR_INVALID_STATE;
++    }
++
++    for (gpc = 0; gpc < 8; gpc++)
++    {
++        NvU32 reconfig;
++        NvU32 ctrl;
++
++        before[gpc] = GPU_REG_RD32(pGpu, 0x00820c38U + gpc * 4U);
++        opt[gpc] = GPU_REG_RD32(pGpu, 0x00820760U + gpc * 4U);
++        ctrl = GPU_REG_RD32(pGpu, 0x00820838U + gpc * 4U);
++        override[gpc] = GPU_REG_RD32(pGpu, 0x00820a40U + gpc * 4U);
++        reconfig = GPU_REG_RD32(pGpu, reconfigReg[gpc]);
++        if (((before[gpc] | opt[gpc] | ctrl | override[gpc] | reconfig) &
++             ~0xffU) != 0)
++        {
++            NV_PRINTF(LEVEL_ERROR,
++                      "SEC2_DEBUG: SM-RECONFIG GPC%u returned an invalid "
++                      "8-bit topology register\n", gpc);
++            return NV_ERR_INVALID_STATE;
++        }
++        recovery[gpc] = reconfig & ~opt[gpc] & 0xffU;
++    }
++
++    for (gpc = 0; gpc < 6; gpc++)
++    {
++        NvU32 after;
++        if (recovery[gpc] == 0)
++            continue;
++        GPU_REG_WR32(pGpu, 0x00820a40U + gpc * 4U,
++                     override[gpc] | recovery[gpc]);
++        after = GPU_REG_RD32(pGpu, 0x00820c38U + gpc * 4U);
++        if (after != (before[gpc] & ~recovery[gpc]))
++        {
++            GPU_REG_WR32(pGpu, 0x00820a40U + gpc * 4U, override[gpc]);
++            NV_PRINTF(LEVEL_ERROR,
++                      "SEC2_DEBUG: SM-RECONFIG GPC%u package recovery "
++                      "verification failed status=0x%x expected=0x%x\n",
++                      gpc, after, before[gpc] & ~recovery[gpc]);
++            return NV_ERR_INVALID_STATE;
++        }
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG GPC%u STATUS 0x%x->0x%x "
++                  "recoveredTPC=0x%x\n",
++                  gpc, before[gpc], after, recovery[gpc]);
++    }
++
++    {
++        NvU32 union67 = recovery[6] | recovery[7];
++        NvU32 after6;
++        NvU32 after7;
++        if (union67 != 0)
++        {
++            /* The package map proves that GPC6/GPC7 override slots are
++             * swapped.  Program their union into both slots. */
++            GPU_REG_WR32(pGpu, 0x00820a58U, override[6] | union67);
++            GPU_REG_WR32(pGpu, 0x00820a5cU, override[7] | union67);
++            after6 = GPU_REG_RD32(pGpu, 0x00820c50U);
++            after7 = GPU_REG_RD32(pGpu, 0x00820c54U);
++            if (after6 != (before[6] & ~(union67 & ~opt[6])) ||
++                after7 != (before[7] & ~(union67 & ~opt[7])))
++            {
++                GPU_REG_WR32(pGpu, 0x00820a58U, override[6]);
++                GPU_REG_WR32(pGpu, 0x00820a5cU, override[7]);
++                NV_PRINTF(LEVEL_ERROR,
++                          "SEC2_DEBUG: SM-RECONFIG GPC6/7 package union "
++                          "verification failed status6=0x%x status7=0x%x\n",
++                          after6, after7);
++                return NV_ERR_INVALID_STATE;
++            }
++            NV_PRINTF(LEVEL_ERROR,
++                      "SEC2_DEBUG: SM-RECONFIG GPC6/7 package union "
++                      "recoveredTPC=0x%x\n", union67);
++        }
++    }
++
++    return NV_OK;
++}
++
++static NV_STATUS
++_kgspCmpUnlockerSmRecover(OBJGPU *pGpu, NvU32 mode)
++{
++    return _kgspCmpUnlockerSmApplyGpcRecovery(pGpu, mode);
++}
++
++static NV_STATUS
++_kgspCmpUnlockerSmForceGpc3(OBJGPU *pGpu)
++{
++    NvU32 before;
++    NvU32 opt;
++    NvU32 ctrl;
++    NvU32 override;
++    NvU32 after;
++    NvU32 restored;
++    NvU32 plm;
++
++    before = GPU_REG_RD32(pGpu, 0x00820c44U);
++    opt = GPU_REG_RD32(pGpu, 0x0082076cU);
++    ctrl = GPU_REG_RD32(pGpu, 0x00820844U);
++    override = GPU_REG_RD32(pGpu, 0x00820a4cU);
++    plm = GPU_REG_RD32(pGpu, 0x008200d8U);
++
++    if (plm != 0xffffffffU ||
++        (before & 0x00000001U) != 0x00000001U ||
++        (opt & 0x00000001U) != 0x00000001U ||
++        (ctrl & 0x00000001U) != 0x00000000U ||
++        ((before | opt | ctrl | override) & ~0xffU) != 0)
++    {
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG 78 live GPC3 invalid pre state "
++                  "status=%08x opt=%08x ctrl=%08x override=%08x plm=%08x\n",
++                  before, opt, ctrl, override, plm);
++        return NV_ERR_INVALID_STATE;
++    }
++
++    GPU_REG_WR32(pGpu, 0x00820a4cU, override | 0x00000001U);
++    after = GPU_REG_RD32(pGpu, 0x00820c44U);
++    if (after != (before & ~0x00000001U))
++    {
++        GPU_REG_WR32(pGpu, 0x00820a4cU, override);
++        restored = GPU_REG_RD32(pGpu, 0x00820c44U);
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG 78 live GPC3 rejected "
++                  "status=%08x restored=%08x\n", after, restored);
++        return restored == before ? NV_ERR_INVALID_STATE : NV_ERR_GPU_IS_LOST;
++    }
++
++    NV_PRINTF(LEVEL_ERROR,
++              "SEC2_DEBUG: SM-RECONFIG 78 live GPC3 override success\n");
++    return NV_OK;
++}
++
++static NV_STATUS
++_kgspCmpUnlockerSmClearGpc3Source(OBJGPU *pGpu)
++{
++    NvU32 dsov;
++    NvU32 enable;
++    NvU32 before;
++    NvU32 opt;
++    NvU32 ctrl;
++    NvU32 override;
++    NvU32 plm;
++    NvU32 after;
++    NvU32 poll;
++    NvU32 restoredOpt;
++    NvU32 restoredStatus;
++
++    dsov = GPU_REG_RD32(pGpu, 0x00820084U);
++    enable = GPU_REG_RD32(pGpu, 0x00820040U);
++    before = GPU_REG_RD32(pGpu, 0x00820c44U);
++    opt = GPU_REG_RD32(pGpu, 0x0082076cU);
++    ctrl = GPU_REG_RD32(pGpu, 0x00820844U);
++    override = GPU_REG_RD32(pGpu, 0x00820a4cU);
++    plm = GPU_REG_RD32(pGpu, 0x008200d8U);
++
++    if (dsov != 0x00000000U || enable != 0x00000000U ||
++        (before & 0x00000001U) != 0x00000001U ||
++        (opt & 0x00000001U) != 0x00000001U ||
++        (ctrl & 0x00000001U) != 0x00000000U ||
++        (override & 0x00000001U) != 0x00000000U ||
++        ((before | opt | ctrl | override) & ~0xffU) != 0 ||
++        plm != 0xffffffffU)
++    {
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG 78 live GPC3 source invalid pre state "
++                  "dsov=%08x en=%08x status=%08x opt=%08x ctrl=%08x "
++                  "override=%08x plm=%08x\n",
++                  dsov, enable, before, opt, ctrl, override, plm);
++        return NV_ERR_INVALID_STATE;
++    }
++
++    GPU_REG_WR32(pGpu, 0x00820040U, 0x00000001U);
++    if (GPU_REG_RD32(pGpu, 0x00820040U) != 0x00000001U)
++        return NV_ERR_INVALID_STATE;
++
++    GPU_REG_WR32(pGpu, 0x0082076cU, opt & ~0x00000001U);
++    if (GPU_REG_RD32(pGpu, 0x0082076cU) != (opt & ~0x00000001U))
++        return NV_ERR_INVALID_STATE;
++
++    after = before;
++    for (poll = 0; poll < 500; poll++)
++    {
++        after = GPU_REG_RD32(pGpu, 0x00820c44U);
++        if (after == (before & ~0x00000001U))
++            break;
++        osDelayUs(100);
++    }
++
++    if (after != (before & ~0x00000001U))
++    {
++        GPU_REG_WR32(pGpu, 0x0082076cU, opt);
++        GPU_REG_WR32(pGpu, 0x00820040U, enable);
++        restoredOpt = GPU_REG_RD32(pGpu, 0x0082076cU);
++        restoredStatus = GPU_REG_RD32(pGpu, 0x00820c44U);
++        NV_PRINTF(LEVEL_ERROR,
++                  "SEC2_DEBUG: SM-RECONFIG 78 live GPC3 source rejected "
++                  "status=%08x restoredOpt=%08x restoredStatus=%08x\n",
++                  after, restoredOpt, restoredStatus);
++        return restoredOpt == opt && restoredStatus == before
++            ? NV_ERR_INVALID_STATE : NV_ERR_GPU_IS_LOST;
++    }
++
++    NV_PRINTF(LEVEL_ERROR,
++              "SEC2_DEBUG: SM-RECONFIG 78 live GPC3 source-clear success\n");
++    return NV_OK;
++}
++
++static NV_STATUS
+ _kgspBootGspRm(OBJGPU *pGpu, KernelGsp *pKernelGsp, GSP_FIRMWARE *pGspFw, GPU_MASK *pGpusLockedMask, NvU8 *pbRetry)
+ {
+     NV_STATUS status;
+@@ -4824,6 +5185,20 @@
+     {
+         NV_PRINTF(LEVEL_WARNING,
+                   "WPR2 already up before GSP boot; continuing for recovery\n");
++    }
++
++    {
++        NvU32 enabled = 0;
++        if (osReadRegistryDword(pGpu, "CmpUnlockerSmReconfig", &enabled) == NV_OK &&
++            (enabled == 2 || enabled == 3))
++        {
++            NV_CHECK_OK_OR_RETURN(LEVEL_ERROR,
++                                  _kgspCmpUnlockerSmStage(pGpu, enabled));
++            NV_CHECK_OK_OR_RETURN(LEVEL_ERROR,
++                                  _kgspCmpUnlockerSmApplyFlr(pGpu));
++            NV_CHECK_OK_OR_RETURN(LEVEL_ERROR,
++                                  kgspWaitForGfwBootOk_HAL(pGpu, pKernelGsp));
++        }
+     }
+ 
+     // Populate WPR meta structure (requires knowing FB size on dGPU, which depends on GFW_BOOT)
+@@ -5199,6 +5574,28 @@
+                       PCIE_LINK_SPEED_OF(statAfter));
+         }
+ 
++        {
++            NvU32 enabled = 0;
++            if (osReadRegistryDword(pGpu, "CmpUnlockerSmReconfig", &enabled) == NV_OK)
++            {
++                if (enabled == 1 || enabled == 4 || enabled == 5)
++                {
++                    NV_CHECK_OK_OR_RETURN(LEVEL_ERROR,
++                                          _kgspCmpUnlockerSmRecover(pGpu, enabled));
++                    if (enabled == 4)
++                    {
++                        NV_CHECK_OK_OR_RETURN(LEVEL_ERROR,
++                                              _kgspCmpUnlockerSmForceGpc3(pGpu));
++                    }
++                    if (enabled == 5)
++                    {
++                        NV_CHECK_OK_OR_RETURN(LEVEL_ERROR,
++                                              _kgspCmpUnlockerSmClearGpc3Source(pGpu));
++                    }
++                }
++            }
++        }
++
+         plmStatus = kgspSec2PostblTimingRebuildStockSignature(pGpu, pKernelGsp);
+         if (plmStatus != NV_OK)
+         {

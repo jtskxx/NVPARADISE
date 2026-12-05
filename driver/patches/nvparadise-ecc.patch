@@ -1,0 +1,114 @@
+--- a/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
++++ b/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
+@@ -23,6 +23,7 @@
+ 
+ #include "resserv/rs_server.h"
+ #include "gpu/nvparadise/p2p.h"
++#include "gpu/nvparadise/ecc.h"
+ 
+ #include "gpu/gsp/kernel_gsp.h"
+ #include "gpu/falcon/kernel_falcon.h"
+@@ -5600,6 +5601,57 @@
+             }
+         }
+ 
++        /* Opt-in hardware recipe from ECC PR #56; no synthetic RM responses. */
++        if (nvparadiseECCRequested(pGpu))
++        {
++            static const struct { NvU32 addr; NvU32 val; NvU32 isOr; } eccRcp[] = {
++                { 0x001fa7ccU, 0xffffffffU, 0U },
++                { 0x001fa7c8U, 0xffffffffU, 0U },
++                { 0x001fa7c0U, 0xffffffffU, 0U },
++                { 0x001fa7d0U, 0xffffffffU, 0U },
++                { 0x00823800U, 0xffffffffU, 0U },
++                { 0x0082380cU, 0x00999999U, 0U },
++                { 0x00823810U, 0x003ffebfU, 0U },
++                { 0x0082382cU, 0x0000000fU, 0U },
++                { 0x009a0470U, 0x00000041U, 1U },
++                { 0x009a1004U, 0x00000200U, 1U },
++                { 0x009a033cU, 0x00000003U, 1U },
++                { 0x009a0084U, 0x00000001U, 1U },
++                { 0x0017e318U, 0x00000001U, 1U },
++                { 0x0017e21cU, 0x00000001U, 1U },
++            };
++            NvU32 eccI, eccV;
++            NV_STATUS eccStatus = NV_OK;
++            for (eccI = 0; eccI < NV_ARRAY_ELEMENTS(eccRcp); eccI++)
++            {
++                GPU_REG_WR32(pGpu, 0x001fa824U, 0xffffffffU);
++                GPU_REG_WR32(pGpu, 0x001fa828U, 0x00000000U);
++                eccV = eccRcp[eccI].isOr ? (GPU_REG_RD32(pGpu, eccRcp[eccI].addr) | eccRcp[eccI].val) : eccRcp[eccI].val;
++                eccStatus = kgspSec2PostblTimingRefillPayload(pGpu, pKernelGsp, eccRcp[eccI].addr, eccV);
++                if (eccStatus == NV_OK)
++                    eccStatus = kgspExecuteBooterLoad_HAL(pGpu, pKernelGsp,
++                    memdescGetPhysAddr(pKernelGsp->pWprMetaDescriptor, AT_GPU, 0));
++                if (eccStatus != NV_OK || GPU_REG_RD32(pGpu, eccRcp[eccI].addr) != eccV)
++                {
++                    NV_PRINTF(LEVEL_ERROR, "NVPARADISE: ECC programming failed addr=%08x want=%08x status=%x\n",
++                              eccRcp[eccI].addr, eccV, eccStatus);
++                    eccStatus = NV_ERR_INVALID_STATE;
++                    break;
++                }
++            }
++            GPU_REG_WR32(pGpu, 0x001fa81cU, 0xffffffffU); GPU_REG_WR32(pGpu, 0x001fa820U, 0x00000000U);
++            GPU_REG_WR32(pGpu, 0x001fa824U, 0xffffffffU); GPU_REG_WR32(pGpu, 0x001fa828U, 0x00000000U);
++            GPU_REG_WR32(pGpu, 0x001fa804U, 0xffffffffU); GPU_REG_WR32(pGpu, 0x001fa808U, 0x00000000U);
++            GPU_REG_WR32(pGpu, 0x001fa82cU, 0xffffffffU); GPU_REG_WR32(pGpu, 0x001fa830U, 0x00000000U);
++            GPU_REG_WR32(pGpu, 0x001fa80cU, GPU_REG_RD32(pGpu, 0x001fa80cU) & ~0x10U);
++            if (eccStatus != NV_OK)
++            {
++                (void)kgspSec2PostblTimingRebuildStockSignature(pGpu, pKernelGsp);
++                return eccStatus;
++            }
++            bEccDisabled = !kmemsysCheckReadoutEccEnablement(pGpu, GPU_GET_KERNEL_MEMORY_SYSTEM(pGpu));
++            NV_PRINTF(LEVEL_ERROR, "NVPARADISE: ECC register programming passed; error correction remains unqualified\n");
++        }
+         plmStatus = kgspSec2PostblTimingRebuildStockSignature(pGpu, pKernelGsp);
+         if (plmStatus != NV_OK)
+         {
+--- a/src/nvidia/src/kernel/gpu/mem_sys/kern_mem_sys.c
++++ b/src/nvidia/src/kernel/gpu/mem_sys/kern_mem_sys.c
+@@ -22,6 +22,7 @@
+  */
+ 
+ #include "os/os.h"
++#include "gpu/nvparadise/ecc.h"
+ #include "gpu/mem_sys/kern_mem_sys.h"
+ #include "gpu/mem_mgr/mem_mgr.h"
+ #include "virtualization/hypervisor/hypervisor.h"
+@@ -130,6 +131,10 @@
+             pGpu, pKernelMemorySystem, pStaticConfig),
+         exit);
+ 
++    /* Enable the real host ECC scrub path only for the opted-in supported SKU. */
++    if (nvparadiseECCRequested(pGpu))
++        pStaticConfig->bEnabledEccFBPA = NV_TRUE;
++
+ exit:
+     if (status != NV_OK)
+     {
+--- a/kernel-open/nvidia/nv-reg.h
++++ b/kernel-open/nvidia/nv-reg.h
+@@ -1032,6 +1032,7 @@
+ NV_DEFINE_REG_ENTRY(__NV_ENABLE_MSI, 1);
+ NV_DEFINE_REG_ENTRY(__NV_ENABLE_STREAM_MEMOPS, 0);
+ NV_DEFINE_REG_ENTRY(NVParadiseP2P, 0);
++NV_DEFINE_REG_ENTRY(NVParadiseECC, 0);
+ NV_DEFINE_REG_ENTRY(__NV_RM_PROFILING_ADMIN_ONLY_PARAMETER, 1);
+ NV_DEFINE_REG_ENTRY(__NV_PRESERVE_VIDEO_MEMORY_ALLOCATIONS,
+                     NV_REG_PRESERVE_VIDEO_MEMORY_ALLOCATIONS_AUTO);
+@@ -1102,6 +1103,7 @@
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_IGNORE_MMIO_CHECK),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_ENABLE_STREAM_MEMOPS),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(NVParadiseP2P),
++    NV_DEFINE_PARAMS_TABLE_ENTRY(NVParadiseECC),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_ENABLE_USER_NUMA_MANAGEMENT),
+     NV_DEFINE_PARAMS_TABLE_ENTRY(__NV_NVLINK_DISABLE),
+     NV_DEFINE_PARAMS_TABLE_ENTRY_CUSTOM_NAME(__NV_RM_PROFILING_ADMIN_ONLY,
+--- a/src/nvidia/srcs.mk
++++ b/src/nvidia/srcs.mk
+@@ -1,3 +1,4 @@
++SRCS += src/kernel/gpu/nvparadise/nvparadise_ecc.c
+ SRCS += src/kernel/gpu/nvparadise/nvparadise_p2p.c
+ SRCS ?=
+ SRCS_CXX ?=

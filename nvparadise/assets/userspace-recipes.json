@@ -1,0 +1,3423 @@
+{
+  "features": {
+    "cmp40-vulkan": {
+      "notes": [
+        "This changes the known MME loop argument from 240 to 0 at both validated command emitters.",
+        "Requires CMP 40HX for the recorded performance claim; does not unlock global shader execution.",
+        "Keep the local glcore version identical to the active NVIDIA driver."
+      ],
+      "qualification": "CMP 40HX upstream pipeline-bind measurements; NVParadise hardware validation pending. 580.173.02 has offline evidence only.",
+      "recipes": {
+        "580.173.02": {
+          "library": "libnvidia-glcore.so",
+          "matches": 2,
+          "method": 102,
+          "runtime_evidence": false,
+          "soname": "libnvidia-glcore.so.580.173.02"
+        },
+        "610.57.04": {
+          "library": "libnvidia-glcore.so",
+          "matches": 2,
+          "method": 104,
+          "runtime_evidence": true,
+          "soname": "libnvidia-glcore.so.610.57.04"
+        },
+        "615.78.08": {
+          "library": "libnvidia-glcore.so",
+          "matches": 2,
+          "method": 104,
+          "runtime_evidence": true,
+          "soname": "libnvidia-glcore.so.615.78.08"
+        },
+        "620.70.06": {
+          "library": "libnvidia-glcore.so",
+          "matches": 2,
+          "method": 104,
+          "runtime_evidence": true,
+          "soname": "libnvidia-glcore.so.620.70.06"
+        }
+      },
+      "source": {
+        "path": "cmp_glcore_patch/patch_glcore.cpp",
+        "repository": "https://github.com/Cyridd/cmpunlocker",
+        "revision": "1c94f8ee3880a80434dd10518ad99ebffc81a63b",
+        "sha256": "db1e91cf7c06a6281fe6de619a1c5803e2621a85c53cb1204206950470c37050"
+      },
+      "title": "CMP 40HX Vulkan pipeline binding"
+    },
+    "nvenc": {
+      "notes": [
+        "Only the exact listed driver release and one original byte-signature occurrence are accepted.",
+        "The source library stays unchanged; activate a local copy for one selected application.",
+        "NVENC hardware must exist and be enabled; this patch cannot add absent or fused-off engines."
+      ],
+      "qualification": "Upstream software recipe; NVParadise hardware validation pending.",
+      "recipes": {
+        "375.39": {
+          "after": "29c089c59090",
+          "before": "85c089c57518",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "390.147": {
+          "after": "29c089c59090",
+          "before": "85c089c57518",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "390.157": {
+          "after": "29c089c59090",
+          "before": "85c089c57518",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "390.77": {
+          "after": "29c089c59090",
+          "before": "85c089c57518",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "390.87": {
+          "after": "29c089c59090",
+          "before": "85c089c57518",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "396.24": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "396.26": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "396.37": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "396.54": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "410.104": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "410.48": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "410.57": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "410.73": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "410.78": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "410.79": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "410.93": {
+          "after": "29c089c5909090909090",
+          "before": "85c089c50f8596000000",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "415.18": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f8440fdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "415.25": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f8440fdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "415.27": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f8440fdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.113": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.30": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f8440fdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.43": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f8440fdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.56": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f8440fdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.67": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f8440fdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.74": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.87.00": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.87.01": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "418.88": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "430.09": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "430.14": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "430.26": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "430.34": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "430.40": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "430.50": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "430.64": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "435.17": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "435.21": {
+          "after": "00000084c0909090909090",
+          "before": "00000084c00f840ffdffff",
+          "library": "libnvcuvid.so",
+          "matches": 1,
+          "soname": "libnvcuvid.so.1"
+        },
+        "440.100": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.118.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.26": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.31": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.33.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.36": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.43.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.44": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.48.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.58.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.58.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.59": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.64": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.64.00": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.03": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.04": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.08": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.09": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.11": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.12": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.14": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.15": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.66.17": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.82": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "440.95.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.102.04": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.36.06": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.51": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.51.05": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.51.06": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.56.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.56.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.56.06": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.56.11": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.57": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.66": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "450.80.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.22.04": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.23.04": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.23.05": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.26.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.26.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.28": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.32.00": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.38": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.45.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.46.01": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.46.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.46.04": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.50.02": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.50.04": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.50.05": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.50.07": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "455.50.10": {
+          "after": "31c04189c4751f",
+          "before": "85c04189c4751f",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.27.04": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.32.03": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.39": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.56": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.67": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.73.01": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.80": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.84": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "460.91.03": {
+          "after": "22ffff31c04189c40f85",
+          "before": "22ffff85c04189c40f85",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "465.19.01": {
+          "after": "e8c520ffff29c04189c4",
+          "before": "e8c520ffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "465.24.02": {
+          "after": "e8c520ffff29c04189c4",
+          "before": "e8c520ffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "465.27": {
+          "after": "e8c520ffff29c04189c4",
+          "before": "e8c520ffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "465.31": {
+          "after": "e8c520ffff29c04189c4",
+          "before": "e8c520ffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.103.01": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.129.06": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.141.03": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.161.03": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.182.03": {
+          "after": "e8551affff29c04189c4",
+          "before": "e8551affff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.199.02": {
+          "after": "e8551affff29c04189c4",
+          "before": "e8551affff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.223.02": {
+          "after": "e8551affff29c04189c4",
+          "before": "e8551affff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.239.06": {
+          "after": "e8551affff29c04189c4",
+          "before": "e8551affff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.256.02": {
+          "after": "e8551affff29c04189c4",
+          "before": "e8551affff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.42.01": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.57.02": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.62.02": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.62.05": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.63.01": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.74": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.82.00": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.82.01": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.86": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "470.94": {
+          "after": "e8251cffff29c04189c4",
+          "before": "e8251cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "495.29.05": {
+          "after": "e8351fffff29c04189c4",
+          "before": "e8351fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "495.44": {
+          "after": "e8351fffff29c04189c4",
+          "before": "e8351fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "495.46": {
+          "after": "e8351fffff29c04189c4",
+          "before": "e8351fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.108.03": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.39.01": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.47.03": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.54": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.60.02": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.68.02": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.73.05": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.73.08": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "510.85.02": {
+          "after": "e8151fffff29c04189c4",
+          "before": "e8151fffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "515.105.01": {
+          "after": "e8951cffff29c04189c4",
+          "before": "e8951cffff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "515.43.04": {
+          "after": "e8d51effff29c04189c4",
+          "before": "e8d51effff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "515.48.07": {
+          "after": "e8d51effff29c04189c4",
+          "before": "e8d51effff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "515.57": {
+          "after": "e8d51effff29c04189c4",
+          "before": "e8d51effff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "515.65.01": {
+          "after": "e8d51effff29c04189c4",
+          "before": "e8d51effff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "515.76": {
+          "after": "e8d51effff29c04189c4",
+          "before": "e8d51effff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "515.86.01": {
+          "after": "e8d51effff29c04189c4",
+          "before": "e8d51effff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "520.56.06": {
+          "after": "e8a5c8feff29c04189c4",
+          "before": "e8a5c8feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "520.61.05": {
+          "after": "e8a5c8feff29c04189c4",
+          "before": "e8a5c8feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.105.17": {
+          "after": "e855c4feff29c04189c4",
+          "before": "e855c4feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.116.03": {
+          "after": "e855c4feff29c04189c4",
+          "before": "e855c4feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.116.04": {
+          "after": "e855c4feff29c04189c4",
+          "before": "e855c4feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.125.06": {
+          "after": "e855c4feff29c04189c4",
+          "before": "e855c4feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.147.05": {
+          "after": "e855c4feff29c04189c4",
+          "before": "e855c4feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.60.11": {
+          "after": "e8f5c6feff29c04189c4",
+          "before": "e8f5c6feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.60.13": {
+          "after": "e8f5c6feff29c04189c4",
+          "before": "e8f5c6feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.78.01": {
+          "after": "e8f5c6feff29c04189c4",
+          "before": "e8f5c6feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.85.05": {
+          "after": "e8f5c6feff29c04189c4",
+          "before": "e8f5c6feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.85.12": {
+          "after": "e8f5c6feff29c04189c4",
+          "before": "e8f5c6feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "525.89.02": {
+          "after": "e865c7feff29c04189c4",
+          "before": "e865c7feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "530.30.02": {
+          "after": "e8156ffeff29c04189c4",
+          "before": "e8156ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "530.41.03": {
+          "after": "e8c56bfeff29c04189c4",
+          "before": "e8c56bfeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.104.05": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.104.12": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.113.01": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.129.03": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.146.02": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.154.05": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.161.07": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.161.08": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.171.04": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.183.01": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.183.06": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.216.01": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.216.03": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.230.02": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.247.01": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.274.02": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.288.01": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.43.02": {
+          "after": "e8a59efeff29c04189c4",
+          "before": "e8a59efeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.43.25": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.54.03": {
+          "after": "e8a59efeff29c04189c4",
+          "before": "e8a59efeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.86.05": {
+          "after": "e805a0feff29c04189c4",
+          "before": "e805a0feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.86.10": {
+          "after": "e805a0feff29c04189c4",
+          "before": "e805a0feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "535.98": {
+          "after": "e8a59ffeff29c04189c4",
+          "before": "e8a59ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "545.23.06": {
+          "after": "e8c58ffeff29c04189c4",
+          "before": "e8c58ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "545.23.08": {
+          "after": "e8c58ffeff29c04189c4",
+          "before": "e8c58ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "545.29.02": {
+          "after": "e8c58ffeff29c04189c4",
+          "before": "e8c58ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "545.29.06": {
+          "after": "e8c58ffeff29c04189c4",
+          "before": "e8c58ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.100": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.107.02": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.120": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.127.05": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.127.08": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.135": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.142": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.163.01": {
+          "after": "e8f552feff29c04189c4",
+          "before": "e8f552feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.40.07": {
+          "after": "e83554feff29c04189c4",
+          "before": "e83554feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.54.14": {
+          "after": "e82554feff29c04189c4",
+          "before": "e82554feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.54.15": {
+          "after": "e82554feff29c04189c4",
+          "before": "e82554feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.67": {
+          "after": "e82554feff29c04189c4",
+          "before": "e82554feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.76": {
+          "after": "e82554feff29c04189c4",
+          "before": "e82554feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.78": {
+          "after": "e82554feff29c04189c4",
+          "before": "e82554feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "550.90.07": {
+          "after": "e82554feff29c04189c4",
+          "before": "e82554feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "555.42.02": {
+          "after": "e82543feff29c04189c4",
+          "before": "e82543feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "555.52.04": {
+          "after": "e82543feff29c04189c4",
+          "before": "e82543feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "555.58": {
+          "after": "e82543feff29c04189c4",
+          "before": "e82543feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "555.58.02": {
+          "after": "e82543feff29c04189c4",
+          "before": "e82543feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "560.28.03": {
+          "after": "e8353efeff29c04189c4",
+          "before": "e8353efeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "560.35.03": {
+          "after": "e8353efeff29c04189c4",
+          "before": "e8353efeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "560.35.05": {
+          "after": "e8353efeff29c04189c4",
+          "before": "e8353efeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "565.57.01": {
+          "after": "e81534feff29c04189c4",
+          "before": "e81534feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "565.77": {
+          "after": "e81534feff29c04189c4",
+          "before": "e81534feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.124.04": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.124.06": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.133.07": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.133.20": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.144": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.148.08": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.153.02": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.158.01": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.169": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.172.08": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.195.03": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.211.01": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.86.15": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "570.86.16": {
+          "after": "e84530feff29c04189c4",
+          "before": "e84530feff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "575.51.02": {
+          "after": "e8b52ffeff29c04189c4",
+          "before": "e8b52ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "575.57.08": {
+          "after": "e8b52ffeff29c04189c4",
+          "before": "e8b52ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "575.64": {
+          "after": "e8b52ffeff29c04189c4",
+          "before": "e8b52ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "575.64.03": {
+          "after": "e8b52ffeff29c04189c4",
+          "before": "e8b52ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "575.64.05": {
+          "after": "e8b52ffeff29c04189c4",
+          "before": "e8b52ffeff85c04189c4",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.105.08": {
+          "after": "e8812efeff29c04189c69090909090904c",
+          "before": "e8812efeff4189c685c00f85a60000004c",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.119.02": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.126.09": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.142": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.159.03": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.159.04": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.173.02": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.178.04": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.196.07": {
+          "after": "e8812efeff29c04189c6",
+          "before": "e8812efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.65.06": {
+          "after": "e8812efeff29c04189c69090909090904c",
+          "before": "e8812efeff4189c685c00f85a60000004c",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.76.05": {
+          "after": "e8812efeff29c04189c69090909090904c",
+          "before": "e8812efeff4189c685c00f85a60000004c",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.82.07": {
+          "after": "e8812efeff29c04189c69090909090904c",
+          "before": "e8812efeff4189c685c00f85a60000004c",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.82.09": {
+          "after": "e8812efeff29c04189c69090909090904c",
+          "before": "e8812efeff4189c685c00f85a60000004c",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "580.95.05": {
+          "after": "e8812efeff29c04189c69090909090904c",
+          "before": "e8812efeff4189c685c00f85a60000004c",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "590.44.01": {
+          "after": "e8412efeff29c04189c6",
+          "before": "e8412efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "590.48.01": {
+          "after": "e8412efeff29c04189c6",
+          "before": "e8412efeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.104.02": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.112.07": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.45.04": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.58.03": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.71.05": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.80": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.84": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.91.07": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "595.99.02": {
+          "after": "e85121feff29c04189c6",
+          "before": "e85121feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "610.43.02": {
+          "after": "e8711ffeff29c04189c6",
+          "before": "e8711ffeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "610.43.03": {
+          "after": "e8711ffeff29c04189c6",
+          "before": "e8711ffeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "610.57.04": {
+          "after": "e8711ffeff29c04189c6",
+          "before": "e8711ffeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "615.71.09": {
+          "after": "e8411dfeff29c04189c6",
+          "before": "e8411dfeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "615.71.10": {
+          "after": "e8411dfeff29c04189c6",
+          "before": "e8411dfeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "615.78.08": {
+          "after": "e8411dfeff29c04189c6",
+          "before": "e8411dfeff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        },
+        "620.70.06": {
+          "after": "e8d119feff29c04189c6",
+          "before": "e8d119feff4189c685c0",
+          "library": "libnvidia-encode.so",
+          "matches": 1,
+          "soname": "libnvidia-encode.so.1"
+        }
+      },
+      "source": {
+        "path": "patch.sh",
+        "repository": "https://github.com/keylase/nvidia-patch",
+        "revision": "7f30a61d159fa4c9644a7bf9d71a679c07062f5f",
+        "sha256": "317c1af2a403a641a05aceadfeac17c4a3b53e82cf0ddf33b2e9528437456ee0"
+      },
+      "title": "NVENC session limit"
+    },
+    "nvfbc": {
+      "notes": [
+        "Only the exact listed driver release and one original byte-signature occurrence are accepted.",
+        "The source library stays unchanged; activate a local copy for one selected application.",
+        "Capture support depends on the GPU, driver and display server; this patch does not establish capture capability."
+      ],
+      "qualification": "Upstream software recipe; NVParadise hardware validation pending.",
+      "recipes": {
+        "440.100": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.118.02": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.26": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.31": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.33.01": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.36": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.43.01": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.44": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.48.02": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.58.01": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.58.02": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.59": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.64": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.64.00": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.02": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.03": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.04": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.08": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.09": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.11": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.12": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.14": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.15": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.66.17": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.82": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "440.95.01": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.36.06": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.51": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.51.05": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.51.06": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.56.01": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.56.02": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.56.06": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.56.11": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.57": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.66": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "450.80.02": {
+          "after": "31c089c30f85a9faffff",
+          "before": "85c089c30f85a9faffff",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.23.04": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.23.05": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.26.01": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.26.02": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.28": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.32.00": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.38": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.45.01": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.46.01": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.46.02": {
+          "after": "83f8690f8483",
+          "before": "83f8010f8483",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.46.04": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.50.02": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.50.03": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.50.04": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.50.05": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.50.07": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "455.50.10": {
+          "after": "83f8690f8485",
+          "before": "83f8010f8485",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.27.04": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.32.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.39": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.56": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.67": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.73.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.80": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.84": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "460.91.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "465.19.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "465.24.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "465.27": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "465.31": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.103.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.129.06": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.141.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.161.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.182.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.199.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.223.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.239.06": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.256.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.42.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.57.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.62.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.62.05": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.63.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.74": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.82.00": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.82.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.86": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "470.94": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "495.29.05": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "495.44": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "495.46": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.108.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.39.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.47.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.54": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.60.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.68.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.73.05": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.73.08": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "510.85.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "515.105.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "515.43.04": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "515.48.07": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "515.57": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "515.65.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "515.76": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "515.86.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "520.56.06": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "520.61.05": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.105.17": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.116.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.116.04": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.125.06": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.147.05": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.60.11": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.60.13": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.78.01": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.85.05": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.85.12": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "525.89.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "530.30.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "530.41.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.104.05": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.104.12": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.113.01": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.129.03": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.146.02": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.154.05": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.161.07": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.161.08": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.171.04": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.183.01": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.183.06": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.216.01": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.216.03": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.230.02": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.247.01": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.274.02": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.288.01": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.43.02": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.43.25": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.54.03": {
+          "after": "83fe00720848",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.86.05": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.86.10": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "535.98": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "545.23.06": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "545.23.08": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "545.29.02": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "545.29.06": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.100": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.107.02": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.120": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.127.05": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.127.08": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.135": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.142": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.163.01": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.40.07": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.54.14": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.54.15": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.67": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.76": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.78": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "550.90.07": {
+          "after": "83fe01909048",
+          "before": "83fe01730848",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "555.42.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f859b00000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "555.52.04": {
+          "after": "85c090909090909048",
+          "before": "85c00f859b00000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "555.58": {
+          "after": "85c090909090909048",
+          "before": "85c00f859b00000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "555.58.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f859b00000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.124.04": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.124.06": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.133.07": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.133.20": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.144": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.148.08": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.153.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.158.01": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.169": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.172.08": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.195.03": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.211.01": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.86.15": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "570.86.16": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "575.51.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "575.57.08": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "575.64": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "575.64.03": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "575.64.05": {
+          "after": "85c090909090909048",
+          "before": "85c00f851401000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.105.08": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.119.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.126.09": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.142": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.159.03": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.159.04": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.173.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.178.04": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.196.07": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.65.06": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.76.05": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.82.07": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.82.09": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "580.95.05": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "590.44.01": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "590.48.01": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.104.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.112.07": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.45.04": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.58.03": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.71.05": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.80": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.84": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.91.07": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "595.99.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "610.43.02": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "610.43.03": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "610.57.04": {
+          "after": "85c090909090909048",
+          "before": "85c00f85d400000048",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "615.71.09": {
+          "after": "85c0909090909090488d",
+          "before": "85c00f851c010000488d",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "615.71.10": {
+          "after": "85c0909090909090488d",
+          "before": "85c00f851c010000488d",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "615.78.08": {
+          "after": "85c0909090909090488d",
+          "before": "85c00f851c010000488d",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        },
+        "620.70.06": {
+          "after": "85c0909090909090488d",
+          "before": "85c00f851c010000488d",
+          "library": "libnvidia-fbc.so",
+          "matches": 1,
+          "soname": "libnvidia-fbc.so.1"
+        }
+      },
+      "source": {
+        "path": "patch-fbc.sh",
+        "repository": "https://github.com/keylase/nvidia-patch",
+        "revision": "7f30a61d159fa4c9644a7bf9d71a679c07062f5f",
+        "sha256": "048cfab72405e09ca981c0bd7de98243fc815e89a48fe5c4b2c25e713981f836"
+      },
+      "title": "NvFBC consumer capture"
+    }
+  },
+  "schema": "nvparadise.userspace-recipes.v1"
+}

@@ -1,0 +1,148 @@
+{
+ "copies": {
+  "src/nvparadise_ecc.c": "src/nvidia/src/kernel/gpu/nvparadise/nvparadise_ecc.c",
+  "src/nvparadise_ecc.h": "src/nvidia/inc/kernel/gpu/nvparadise/ecc.h",
+  "src/nvparadise_p2p.c": "src/nvidia/src/kernel/gpu/nvparadise/nvparadise_p2p.c",
+  "src/nvparadise_p2p.h": "src/nvidia/inc/kernel/gpu/nvparadise/p2p.h"
+ },
+ "ecc_upstream": {
+  "repository": "https://github.com/amoghmunikote/cmpunlocker",
+  "revision": "2d10f891a58824f0591c3332c4eccf37ff36b086",
+  "scope": "ECC hardware recipe and host FBPA configuration only; no reporting overrides; exact 2082 opt-in"
+ },
+ "files": {
+  "patches/bar0-pramin-clamp.patch": "34b100c6b32bf934ce3758b21bf80c5c76546253894122c9046f457b336ddefb",
+  "patches/bar1-resize-unlock.patch": "c91c37866e2e654a0b8cf139b902c4350a9b1519dd3e0988dfcea624ae3f0955",
+  "patches/booter-verify.patch": "97fa1a412c2a96c7ed40ab94f18fa13dcb2d6162fcd3bfe3daa9a975602c61d4",
+  "patches/ce-scrub-workarounds.patch": "e130217449c74d7ea08f59eee4c3cc7e4a593e7bd533a7c327b5e57ba669b0b8",
+  "patches/cmp-sku-mask.patch": "35df497b49737411c70fe56da7fd67607a39833f0dfffdc0df8592cf5434d840",
+  "patches/cmp40hx-0001-cmp40hx-unlock.patch": "116784520763fb2b4aae886ffca560a18129723ae60e752e132d477909b2c020",
+  "patches/cmp40hx-0002-cmp40hx-pcie2-unlock.patch": "4e9d74bbd885ab11fb5b53dba91678fd45f21a245a6f67feca793b5004b629ef",
+  "patches/cmp40hx-0003-cmp40hx-rebar-unlock.patch": "5e61782b25414fabb9f9d9ee53bc8d03500b78986055a1ffa010efaac966fe88",
+  "patches/cmp50hx-01-cmp50-stockflow.patch": "5b1110a12cf740aa80535e04bab63f8d2803c2bb85e0854e9f4b2bf9e18a943c",
+  "patches/cmp50hx-01-nvidia-kernel-string-api.patch": "c4b3dbc08634ac1e8481a87f1828e01ab77466f0bd80a403e7bdd86ed76e3ded",
+  "patches/cmp50hx-02-cmp50-rt-core-count.patch": "5b7f9207578b7e603fbe7e1874e8d40b441c48b5151b2c21542d963623dc072a",
+  "patches/cmp50hx-03-cmp50-rebar.patch": "1e603be52f56d708dd7e096221a0de507e4998caf93bfcf81c97b670db597ace",
+  "patches/cmp50hx-04-cmp50-pcie-gen2.patch": "e739454e461f668eeb5302e9c9613095ec5d05f7feec32e74fa07f8f3cbe74fc",
+  "patches/cmp50hx-09-cmp50-mailbox-high-address.patch": "352cf7a938c8074ba61585604bf3f4e466e787692d9bcfeb7a3a3835f0413035",
+  "patches/cmp50hx-10-nvparadise-plx-gen2.patch": "6e072a842606c5e86329910185949b9bfd057cb0e97dcc42a474531115a748a6",
+  "patches/cmp90hx-0014-6104303-cmp90hx-stockflow-rejoin14-multigpu-state.patch": "c51805dc332c3b6be2e6dd34964a47ce6b1ea0ce73017e0351c216d319094bb1",
+  "patches/cmp90hx-0015-6104303-cmp90hx-stockflow-rejoin15-serialized-start.patch": "3dd3883479d10a822d54292db87a1552f15d6b144b8c42bfc88a519674836cb4",
+  "patches/late-pma.patch": "2fb455c4e6dfeeed7d5800b2c9d6a063e29ac98c3119c473e474da313c5316da",
+  "patches/name-string.patch": "1ff61b8f1e934593ac3722eb14e3f8b82440e1ce90d69ddf74cbc2d7ef778ae7",
+  "patches/nvparadise-ecc.patch": "cb098ca1c2f350d719d78cd7055f6c83f368728d3c69b32377260c94bf59e5ca",
+  "patches/nvparadise-p2p.patch": "c127dc995cd649e99ec098093419ab161e99ab889da01f1a9ee5a6ac1b04e27b",
+  "patches/pcie-gen2-probe-retrain.patch": "5745d31d33d85396c679dd69e45e1045f2f028572dfcbcc782bb7473caae0a02",
+  "patches/pcie-gen2.patch": "bc64da63cd618d7ae0d980f4b1aba0a30dff72b2b3ccbe4f106ddc77ff588664",
+  "patches/persistent-sw-state.patch": "e6047b4b4a67be3c27b2b29b259fde524d65e152c442f2eb74b0983c54257218",
+  "patches/sec2-postbl-plm-ss-cfg.patch": "57d4bcce40153a4018013ff9ac1942e1ffaf9ac27fac69ba1cb2b79154c54dc0",
+  "patches/sm-reconfig.patch": "3964bcb522c0619e1d7c0a129aeeeaaba68a9f0f1c44d2cb4f115ab2929598b4",
+  "src/nvparadise_ecc.c": "f12de9d09b9027c48da8354402e7c1e986b70141145a45aa764f058f96c3c6cc",
+  "src/nvparadise_ecc.h": "5916529f8180ba1e46a7a20e00da0d2dfdd4cdd8fa862958b25b39d76c68117d",
+  "src/nvparadise_p2p.c": "dae8e18f8dc79f4be0866f88ba3d832abf947a0d8f1750f5097b822f7dcee474",
+  "src/nvparadise_p2p.h": "9723a416d02fb9abe6a2250a3a0b7b1194aac85b35091bcd352b84a35731433d"
+ },
+ "name": "NVParadise CMP driver",
+ "p2p_upstream": {
+  "license": "GPL-2.0-only",
+  "repository": "https://github.com/asm64-hooligan/cmpunlocker",
+  "revision": "dea1e8487110918a9135f41863ac33a1f3effacc"
+ },
+ "patches": [
+  "sec2-postbl-plm-ss-cfg.patch",
+  "booter-verify.patch",
+  "late-pma.patch",
+  "bar0-pramin-clamp.patch",
+  "ce-scrub-workarounds.patch",
+  "persistent-sw-state.patch",
+  "pcie-gen2.patch",
+  "pcie-gen2-probe-retrain.patch",
+  "name-string.patch",
+  "bar1-resize-unlock.patch",
+  "cmp-sku-mask.patch",
+  "sm-reconfig.patch",
+  "nvparadise-p2p.patch",
+  "nvparadise-ecc.patch"
+ ],
+ "profiles": {
+  "cmp40hx": {
+   "patches": [
+    "cmp40hx-0001-cmp40hx-unlock.patch",
+    "cmp40hx-0002-cmp40hx-pcie2-unlock.patch",
+    "cmp40hx-0003-cmp40hx-rebar-unlock.patch"
+   ],
+   "upstream": {
+    "repository": "https://github.com/Cyridd/cmpunlocker",
+    "revision": "0c36fb43704b769b5ae604446eeb77f5319bbedd"
+   },
+   "versions": [
+    "610.57.04"
+   ]
+  },
+  "cmp50hx": {
+   "patches": [
+    "cmp50hx-01-cmp50-stockflow.patch",
+    "cmp50hx-02-cmp50-rt-core-count.patch",
+    "cmp50hx-03-cmp50-rebar.patch",
+    "cmp50hx-04-cmp50-pcie-gen2.patch",
+    "cmp50hx-01-nvidia-kernel-string-api.patch",
+    "cmp50hx-09-cmp50-mailbox-high-address.patch",
+    "cmp50hx-10-nvparadise-plx-gen2.patch"
+   ],
+   "plx_upstream": {
+    "repository": "https://github.com/RomanKern89/cmp50hx-unlock",
+    "revision": "3a5ccb87959d4a9756d268b1c841cb04bb4fac05",
+    "scope": "Default-off early PEX8747 downstream retrain, exact CMP50 subsystem guards; NVParadise adds word-sized accesses, bounded checks and target restoration"
+   },
+   "upstream": {
+    "repository": "https://github.com/xrip/cmp50hx-unlock",
+    "revision": "b630a493b7877fbd4472113dcb960a93749c0a78"
+   },
+   "versions": [
+    "610.43.03"
+   ]
+  },
+  "cmp90hx": {
+   "patches": [
+    "cmp90hx-0014-6104303-cmp90hx-stockflow-rejoin14-multigpu-state.patch",
+    "cmp90hx-0015-6104303-cmp90hx-stockflow-rejoin15-serialized-start.patch"
+   ],
+   "upstream": {
+    "repository": "https://github.com/WildFlash1st/cmp90hx-unlock",
+    "revision": "76940ae583281daa2b883518a2e89b56c11d3a46"
+   },
+   "versions": [
+    "610.43.03"
+   ]
+  }
+ },
+ "recovery_bundle_sha256": "90f1a5b3a9f27d6e7f33cbfe730d0c4af4c7eecd0b9430e147d04d28c2fa28cf",
+ "release": "4",
+ "schema": "nvparadise.driver-source.v1",
+ "sources": {
+  "610.43.02": {
+   "file": "open-gpu-kernel-modules-610.43.02.tar.gz",
+   "sha256": "62fbbe29527e30be32cb38b30dfad2e94db1ca87f77a58090e563c7669857e60",
+   "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/610.43.02.tar.gz"
+  },
+  "610.43.03": {
+   "file": "open-gpu-kernel-modules-610.43.03.tar.gz",
+   "sha256": "9df87d753cd9c05aa0eedc462af9b35debb549a657136e863282f94c96ee2640",
+   "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/610.43.03.tar.gz"
+  },
+  "610.57.04": {
+   "file": "open-gpu-kernel-modules-610.57.04.tar.gz",
+   "sha256": "619d7b5ce1f79c3211afdbf87d02b2174d268b10d005c5b8f994be22299be681",
+   "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/610.57.04.tar.gz"
+  }
+ },
+ "supported_devices": [
+  "2082"
+ ],
+ "upstream": {
+  "repository": "https://github.com/amoghmunikote/cmpunlocker",
+  "revision": "6c442eeb6448b97c803e72b61da344a39e0a26ab",
+  "schema": "nvparadise.cmpunlocker-upstream.v1",
+  "tag": "v0.4"
+ }
+}

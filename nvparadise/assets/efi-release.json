@@ -1,0 +1,255 @@
+{
+  "schema": "nvparadise.efi-release.v1",
+  "version": "v2.1.11",
+  "revision": "a06aecf1bfdf9ded45e6c3e0658c6e4d1daa6bc3",
+  "release_url": "https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.1.11",
+  "release_published_at": "2026-11-08T06:17:27Z",
+  "release_prerelease": false,
+  "runtime_archive": {
+    "name": "nvparadise-efi-v2.1.11.tar.gz",
+    "sha256": "2105788aedbddb5b0eeaf8f3988f0fb42bcf38bfba4c27016f2b084ede508ae7",
+    "bytes": 185486497
+  },
+  "archive": {
+    "name": "nv-uefi-unlocker-v2.1.11.zip",
+    "sha256": "dfc5644b7084d1ee804e0b25f43ddca92018cefcc1517dd5d4994d2481a92062",
+    "bytes": 1087004,
+    "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/releases/download/v2.1.11/nv-uefi-unlocker-v2.1.11.zip"
+  },
+  "source_archive": {
+    "name": "nv-uefi-unlocker-a06aecf1bfdf9ded45e6c3e0658c6e4d1daa6bc3-source.tar.gz",
+    "sha256": "d7c4eb496dcaeb0ef5974c0f8419ff6368ae58b15e33327181f8530f69d234b0",
+    "bytes": 23196970,
+    "url": "https://api.github.com/repos/physicsdolphin/nv-uefi-unlocker/tarball/a06aecf1bfdf9ded45e6c3e0658c6e4d1daa6bc3"
+  },
+  "loader": {
+    "member": "BOOTX64.EFI",
+    "path": "EFI/BOOT/BOOTX64.EFI",
+    "sha256": "70e48db88d20e9027a44b311336385701ca59d50f55fd84585e7fd751d360646",
+    "bytes": 448512
+  },
+  "generator": {
+    "member": "assets-x86_64-linux",
+    "sha256": "62e852876a89b969a2ae1ca4f8e61f3546af747720e2599387d078282dccdcf4",
+    "bytes": 1085672,
+    "execution": "verified official release binary; pinned source audited; offline file parsing and generation only; no EFI execution"
+  },
+  "firmware_inputs": [
+    {
+      "name": "NVIDIA-kernel-module-source-610.43.03.tar.xz",
+      "url": "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-610.43.03.tar.xz",
+      "sha256": "7e118923c7a23edc36114d63273a46e3e04e9af98695a42203e7ac2dfe9fc1dc",
+      "bytes": 26172192
+    },
+    {
+      "name": "nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst",
+      "url": "https://archive.archlinux.org/packages/n/nvidia-utils/nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst",
+      "sha256": "c3367ff68632ac7daf6ca50ef7cbdd1cb5d09f7fe0b26125b312c73e52a34cf4",
+      "bytes": 314807723
+    },
+    {
+      "name": "gsp_rm_boot_dbg.bin",
+      "url": "https://raw.githubusercontent.com/xrip/cmp50hx-unlock/439823fad62f38b2eb45a15eda5562f9233b7c31/efi-unlock/blobs/gsp_rm_boot_dbg.bin",
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+      "bytes": 131072
+    }
+  ],
+  "files": {
+    "EFI/BOOT/BOOTX64.EFI": {
+      "sha256": "70e48db88d20e9027a44b311336385701ca59d50f55fd84585e7fd751d360646",
+      "bytes": 448512
+    },
+    "booter_load_ad102.bin": {
+      "sha256": "6ee05b20e1dc244c08c052f36ef28469b8d09f4955d1fe33e48a179e11a7fd49",
+      "bytes": 57672,
+      "family": "ad102"
+    },
+    "booter_load_ga102.bin": {
+      "sha256": "056cbc064a888f80717726c54d7f64fcd68044d123870c95a74f37f4975dcaa4",
+      "bytes": 61256,
+      "family": "ga102"
+    },
+    "booter_load_tu10x.bin": {
+      "sha256": "51507de61777cf46f3703a084cdfa896c21f6bc0c8af8f245bd09b2e9c49bf54",
+      "bytes": 59224,
+      "family": "tu10x"
+    },
+    "fwimage_ad102.bin": {
+      "sha256": "004394a6b5a217ef2445631f1e59fbca448d3d8aaa07e001898bf7569b98eec4",
+      "bytes": 84226048,
+      "family": "ad102"
+    },
+    "fwimage_ga102.bin": {
+      "sha256": "004394a6b5a217ef2445631f1e59fbca448d3d8aaa07e001898bf7569b98eec4",
+      "bytes": 84226048,
+      "family": "ga102"
+    },
+    "fwimage_tu10x.bin": {
+      "sha256": "c10c2866e360154e822087957bc4269168e44f8d45922110e67fd751355806f9",
+      "bytes": 29339080,
+      "family": "tu10x"
+    },
+    "fwsignature_ad102.bin": {
+      "sha256": "394612a0279ef8f8b457f91bfa35860e086d195d079975efa07b9f0938e019e7",
+      "bytes": 4096,
+      "family": "ad102"
+    },
+    "fwsignature_ga102.bin": {
+      "sha256": "aa6d335a6bdfd9440570d0475a6d17408008276f39330c5fb5785fd4fe65992e",
+      "bytes": 4096,
+      "family": "ga102"
+    },
+    "fwsignature_tu10x.bin": {
+      "sha256": "f5020943a001134927f247f5d9aeccb38a51111fcd490bc91eade76c6e1f437e",
+      "bytes": 4096,
+      "family": "tu10x"
+    },
+    "gsp_boot_ad102.bin": {
+      "sha256": "45d6335a8185d6ff13e8d1484cea73f68d3d13aa1c19dc080ed1c3482dd5bac0",
+      "bytes": 36864,
+      "family": "ad102"
+    },
+    "gsp_boot_desc_ad102.bin": {
+      "sha256": "83f8f3f1f5f9496e0ea8fc7103c2beb64d0b6de2f5ffe725f13514de5a95fa42",
+      "bytes": 84,
+      "family": "ad102"
+    },
+    "gsp_boot_desc_ga102.bin": {
+      "sha256": "cc5a3fc1f4c47f2fe107b1b68f0176d8a448e6dec84b575e5560ccef5262bf15",
+      "bytes": 84,
+      "family": "ga102"
+    },
+    "gsp_boot_desc_tu10x.bin": {
+      "sha256": "9e7cca2cfdc5ce601b0adba39967850046108df6c2d23fff95578ca3f0ccbe01",
+      "bytes": 76,
+      "family": "tu10x"
+    },
+    "gsp_boot_ga102.bin": {
+      "sha256": "3df651acb174fd5f5561a1996965b192f50c5d763168446ed0d4ead19d895768",
+      "bytes": 24576,
+      "family": "ga102"
+    },
+    "gsp_boot_tu10x.bin": {
+      "sha256": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+      "bytes": 24576,
+      "family": "tu10x"
+    },
+    "licenses/NOTICE.txt": {
+      "sha256": "e96be43c20e4a8675a1ee4fedd1040effb63b2506c2b0b5a1a631f5976c44d76",
+      "bytes": 1854
+    },
+    "licenses/NVIDIA-driver-license.txt": {
+      "sha256": "c692fb14ad4f499c6aee1b9e144e6905148c420e6225b17cb2937366c1e507ad",
+      "bytes": 22653
+    },
+    "licenses/NVIDIA-source-COPYING.txt": {
+      "sha256": "d8e96d29bc323000e7ba56102d77c88226a7a3d0d94e2081cb4b071ae9de4a06",
+      "bytes": 19391
+    },
+    "licenses/cmp40hx-MIT.txt": {
+      "sha256": "75054b6a08e1008c86b6045ab99add2c8fa571987880951a9929f11ee56a7d64",
+      "bytes": 1057
+    },
+    "licenses/cmp50hx-copyleft-next-0.3.1.txt": {
+      "sha256": "022cd683fdf2b2a3566501e75e3036c44b75283ebeab2e058e67cd7c0ced9998",
+      "bytes": 10637
+    },
+    "licenses/nv-uefi-unlocker-GPL-2.0.txt": {
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "bytes": 18092
+    },
+    "scrubber_ad10x.bin": {
+      "sha256": "1cfc78136a4dff4993b7e5a1a09345f6a67d0762555e5bd9660e406831379348",
+      "bytes": 8264,
+      "family": "ga102,ad102"
+    },
+    "sec2_bl_tu10x.bin": {
+      "sha256": "f21f1cfbb8fffa8067685314367fc4c50f3f84dd99eda7c19db4292d9269b9d9",
+      "bytes": 768,
+      "family": "tu10x"
+    },
+    "sources/nv-uefi-unlocker-a06aecf1bfdf9ded45e6c3e0658c6e4d1daa6bc3-source.tar.gz": {
+      "sha256": "d7c4eb496dcaeb0ef5974c0f8419ff6368ae58b15e33327181f8530f69d234b0",
+      "bytes": 23196970
+    },
+    "v67-ad102-four-plm.bin": {
+      "sha256": "44c36b2d6b3424e53e18f3e55db85c833655de071ce66ce42749588a4a7dc8cb",
+      "bytes": 64000,
+      "family": "ad102"
+    },
+    "v67-ga102-four-plm.bin": {
+      "sha256": "2a0aa1f86d0b6afff5214d641d87d46dc98ef06ed908ff05d0ddbad5ffb7e197",
+      "bytes": 64000,
+      "family": "ga102"
+    },
+    "v67-tu10x-four-plm.bin": {
+      "sha256": "b0ec90294d1de3c67e024631c0a11000f281470d76eed806fc24c66b7fd1ef41",
+      "bytes": 64000,
+      "family": "tu10x"
+    }
+  },
+  "families": {
+    "tu10x": [
+      "booter_load_tu10x.bin",
+      "fwimage_tu10x.bin",
+      "fwsignature_tu10x.bin",
+      "gsp_boot_desc_tu10x.bin",
+      "gsp_boot_tu10x.bin",
+      "sec2_bl_tu10x.bin",
+      "v67-tu10x-four-plm.bin"
+    ],
+    "ga102": [
+      "booter_load_ga102.bin",
+      "fwimage_ga102.bin",
+      "fwsignature_ga102.bin",
+      "gsp_boot_desc_ga102.bin",
+      "gsp_boot_ga102.bin",
+      "scrubber_ad10x.bin",
+      "v67-ga102-four-plm.bin"
+    ],
+    "ad102": [
+      "booter_load_ad102.bin",
+      "fwimage_ad102.bin",
+      "fwsignature_ad102.bin",
+      "gsp_boot_ad102.bin",
+      "gsp_boot_desc_ad102.bin",
+      "scrubber_ad10x.bin",
+      "v67-ad102-four-plm.bin"
+    ]
+  },
+  "target_selection": {
+    "marker": "tx-select-bdf.txt",
+    "encoding": "ASCII canonical full dddd:bb:dd.f plus newline",
+    "required": true,
+    "missing_marker_behavior": "all supported GPUs",
+    "unreadable_invalid_unmatched_marker_behavior": "skip transaction; refuse to guess",
+    "source": "loader/src/pci.rs:770-843"
+  },
+  "controls": {
+    "interactive_default": "Confirmation required at UEFI console; no auto-run marker supplied",
+    "arming_marker": "i_know_what_i_am_doing.txt (intentionally omitted)",
+    "dry_run_marker": "tx-dry-run.txt skips transaction and firmware reads",
+    "return_to_firmware_marker": "tx-exit-fw.txt skips OS preloading and chain loading",
+    "chain_target_marker": "chain-target.txt selects EFI path on any volume; stale path falls back to defaults"
+  },
+  "limitations": [
+    "v2.1.11 is the pinned stable release, not v2.1.12 release candidates.",
+    "Stable v2.1.11 relocks the FEAT PLM at handoff; subsequent driver reset can erase unlock on some Turing systems.",
+    "Turing requires a GSP-RM capable driver/configuration; mobile D3cold can erase the volatile state.",
+    "Family support does not establish board/subsystem/firmware-specific validation."
+  ],
+  "distribution": "local-generation-required",
+  "checksum_provenance": [
+    "SHA256SUMS.txt from official v2.1.11 release",
+    "GitHub release API asset digest",
+    "assets/src/manifest.rs at exact source revision",
+    "independent SHA256 measurement after generation"
+  ],
+  "build": {
+    "date": "2026-11-17",
+    "recipe": "tools/efi_assets.py",
+    "inputs_directory": "inputs",
+    "licenses_directory": "licenses",
+    "hardware_access": false
+  }
+}

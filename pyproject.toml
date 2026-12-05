@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nvparadise"
+dynamic = ["version"]
+description = "Per-GPU Tensor and CMP unlock management with verified boot and benchmark records"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+nvparadise = "nvparadise.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["nvparadise", "nvparadise.*"]
+exclude = ["nvparadise.gpus.*", "nvparadise.assets", "nvparadise.assets.*"]
+namespaces = false
+
+[tool.setuptools.dynamic]
+version = { attr = "nvparadise.__version__" }
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["build-inputs"]
+
+[tool.ruff.lint]
+select = ["F", "E9", "I"]
+
+# Worker bytes identify saved benchmark and qualification evidence. Do not
+# invalidate existing reports with cosmetic changes to their source files.
+[tool.ruff.lint.per-file-ignores]
+"nvparadise/assets/*.py" = ["I"]
+
+[tool.ruff.format]
+exclude = ["nvparadise/assets/*.py"]
