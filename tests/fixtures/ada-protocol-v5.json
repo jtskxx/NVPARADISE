@@ -1,0 +1,1271 @@
+{
+  "passed": true,
+  "device": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "pci": "0000:01:00.0",
+    "sms": 128,
+    "compute_capability": [
+      8,
+      9
+    ],
+    "driver_api": 13020,
+    "uuid": "GPU-00000000-0000-4000-8000-000000004090"
+  },
+  "initial": {
+    "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+    "pci.bus_id": "00000000:01:00.0",
+    "driver_version": "595.84",
+    "pstate": "P3",
+    "clocks.current.sm": 1500.0,
+    "clocks.current.memory": 5001.0,
+    "power.limit": 220.0,
+    "power.draw": 44.71,
+    "temperature.gpu": 43.0,
+    "utilization.gpu": 0.0
+  },
+  "protocol": {
+    "version": 5,
+    "architecture": "sm89",
+    "threads": 128,
+    "blocks_per_sm": 4,
+    "chains": 4,
+    "unroll": 8,
+    "iterations": 1024,
+    "samples": 7,
+    "warmup_seconds": 3,
+    "sample_ms": 500,
+    "sparse": false,
+    "operations_per_mac": 2,
+    "validation": "all outputs per thread after every timed batch",
+    "workloads": {
+      "fp16": {
+        "matrix": [
+          16,
+          8,
+          16
+        ],
+        "input": "fp16",
+        "accumulator": "fp32"
+      },
+      "bf16": {
+        "matrix": [
+          16,
+          8,
+          16
+        ],
+        "input": "bf16",
+        "accumulator": "fp32"
+      },
+      "int8": {
+        "matrix": [
+          16,
+          8,
+          32
+        ],
+        "input": "int8",
+        "accumulator": "int32"
+      },
+      "tf32": {
+        "matrix": [
+          16,
+          8,
+          8
+        ],
+        "input": "tf32",
+        "accumulator": "fp32"
+      },
+      "fp8": {
+        "matrix": [
+          16,
+          8,
+          32
+        ],
+        "input": "e4m3",
+        "accumulator": "fp32",
+        "promotion_interval": 32
+      }
+    }
+  },
+  "metrics": {
+    "fp16": {
+      "passed": true,
+      "median_rate": 194.72672387440488,
+      "min_rate": 194.7206168929691,
+      "max_rate": 194.73030523393368,
+      "unit": "TFLOP/s",
+      "accumulator": "fp32",
+      "cv_percent": 0.0017820231774891917,
+      "samples": [
+        {
+          "rate": 194.72393714603882,
+          "elapsed_ms": 501.1282043457031,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 86.87,
+            "temperature.gpu": 45.0,
+            "utilization.gpu": 82.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.17,
+            "temperature.gpu": 42.0,
+            "utilization.gpu": 19.0
+          }
+        },
+        {
+          "rate": 194.7206168929691,
+          "elapsed_ms": 501.1367492675781,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 82.96,
+            "temperature.gpu": 45.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 83.21,
+            "temperature.gpu": 45.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.72487395220674,
+          "elapsed_ms": 501.12579345703125,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 83.63,
+            "temperature.gpu": 45.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 84.95,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.72672387440488,
+          "elapsed_ms": 501.12103271484375,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 80.41,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 84.54,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.73030523393368,
+          "elapsed_ms": 501.11181640625,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 82.32,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 82.72,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.73030523393368,
+          "elapsed_ms": 501.11181640625,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 78.83,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 84.68,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.729913886912,
+          "elapsed_ms": 501.1128234863281,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 80.78,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 83.31,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          }
+        }
+      ],
+      "operations_per_launch": 274877906944,
+      "ptx_sha256": "b2d8b37eae6e899e9a9b752ef2d85bed8fb3a166a5484b059b1e88741f26af0a",
+      "function_attributes": {
+        "local_bytes": 0,
+        "registers_per_thread": 30,
+        "virtual_architecture": 89,
+        "binary_architecture": 89
+      }
+    },
+    "bf16": {
+      "passed": true,
+      "median_rate": 194.7211623553434,
+      "min_rate": 194.71717817879627,
+      "max_rate": 194.73814436468402,
+      "unit": "TFLOP/s",
+      "accumulator": "fp32",
+      "cv_percent": 0.0034068402249539634,
+      "samples": [
+        {
+          "rate": 194.73814436468402,
+          "elapsed_ms": 501.0916442871094,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 89.22,
+            "temperature.gpu": 44.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 86.66,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 5.0
+          }
+        },
+        {
+          "rate": 194.7184825043577,
+          "elapsed_ms": 501.1422424316406,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 79.59,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 96.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.78,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.7211623553434,
+          "elapsed_ms": 501.1353454589844,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 82.73,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 84.86,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.7211623553434,
+          "elapsed_ms": 501.1353454589844,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 79.44,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.67,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 90.0
+          }
+        },
+        {
+          "rate": 194.7259174937407,
+          "elapsed_ms": 501.12310791015625,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 81.35,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 90.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.02,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 90.0
+          }
+        },
+        {
+          "rate": 194.71995285594247,
+          "elapsed_ms": 501.1384582519531,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 83.41,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.41,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 194.71717817879627,
+          "elapsed_ms": 501.1455993652344,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 80.07,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.68,
+            "temperature.gpu": 43.0,
+            "utilization.gpu": 100.0
+          }
+        }
+      ],
+      "operations_per_launch": 274877906944,
+      "ptx_sha256": "d3e6effb52d6daf67b122e79e45adf530b8376a7556daece2787c43603d7663a",
+      "function_attributes": {
+        "local_bytes": 0,
+        "registers_per_thread": 30,
+        "virtual_architecture": 89,
+        "binary_architecture": 89
+      }
+    },
+    "int8": {
+      "passed": true,
+      "median_rate": 389.3635566852682,
+      "min_rate": 389.3603563706101,
+      "max_rate": 389.3817402123256,
+      "unit": "TOP/s",
+      "accumulator": "int32",
+      "cv_percent": 0.001984067453284848,
+      "samples": [
+        {
+          "rate": 389.36116237082683,
+          "elapsed_ms": 501.23980712890625,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 76.65,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.89,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 34.0
+          }
+        },
+        {
+          "rate": 389.3603563706101,
+          "elapsed_ms": 501.2408447265625,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.79,
+            "temperature.gpu": 39.0,
+            "utilization.gpu": 68.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 75.03,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.3817402123256,
+          "elapsed_ms": 501.21331787109375,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 71.3,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.52,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.3714984340844,
+          "elapsed_ms": 501.22650146484375,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 72.67,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 73.01,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.3760265612598,
+          "elapsed_ms": 501.2206726074219,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 70.16,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.67,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 0.0
+          }
+        },
+        {
+          "rate": 389.3635566852682,
+          "elapsed_ms": 501.2367248535156,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 71.61,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 73.96,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.3627506751386,
+          "elapsed_ms": 501.2377624511719,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 73.21,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.61,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          }
+        }
+      ],
+      "operations_per_launch": 549755813888,
+      "ptx_sha256": "076c17c61f8fe6c7b568bee0476841b54e5684f291519babc11fd5bce276b983",
+      "function_attributes": {
+        "local_bytes": 0,
+        "registers_per_thread": 30,
+        "virtual_architecture": 89,
+        "binary_architecture": 89
+      }
+    },
+    "tf32": {
+      "passed": true,
+      "median_rate": 97.36516447599277,
+      "min_rate": 97.36416239849265,
+      "max_rate": 97.36714497384949,
+      "unit": "TFLOP/s",
+      "accumulator": "fp32",
+      "cv_percent": 0.0010454765191382242,
+      "samples": [
+        {
+          "rate": 97.36575150138728,
+          "elapsed_ms": 501.1087341308594,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 79.9,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 77.04,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 92.0
+          }
+        },
+        {
+          "rate": 97.36416239849265,
+          "elapsed_ms": 501.1169128417969,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 73.32,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 92.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 75.89,
+            "temperature.gpu": 38.0,
+            "utilization.gpu": 9.0
+          }
+        },
+        {
+          "rate": 97.36435806880993,
+          "elapsed_ms": 501.11590576171875,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.83,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 76.51,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 97.36714497384949,
+          "elapsed_ms": 501.1015625,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 72.53,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 76.21,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 97.36575150138728,
+          "elapsed_ms": 501.1087341308594,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.71,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 76.47,
+            "temperature.gpu": 39.0,
+            "utilization.gpu": 0.0
+          }
+        },
+        {
+          "rate": 97.36416239849265,
+          "elapsed_ms": 501.1169128417969,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 72.32,
+            "temperature.gpu": 39.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 76.19,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 97.36516447599277,
+          "elapsed_ms": 501.11175537109375,
+          "launches": 355,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 74.37,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 76.17,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        }
+      ],
+      "operations_per_launch": 137438953472,
+      "ptx_sha256": "b0c8988514d637f542eaefb2f150f2cc5e46b142b10fbb567cc90f7d027df3c5",
+      "function_attributes": {
+        "local_bytes": 0,
+        "registers_per_thread": 30,
+        "virtual_architecture": 89,
+        "binary_architecture": 89
+      }
+    },
+    "fp8": {
+      "passed": true,
+      "median_rate": 389.0728549249896,
+      "min_rate": 389.05937237244774,
+      "max_rate": 389.0830861474083,
+      "unit": "TFLOP/s",
+      "accumulator": "fp32",
+      "cv_percent": 0.0018601624581199244,
+      "samples": [
+        {
+          "rate": 389.0783146751018,
+          "elapsed_ms": 500.19122314453125,
+          "launches": 354,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 88.56,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 86.33,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.0830861474083,
+          "elapsed_ms": 500.1850891113281,
+          "launches": 354,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 81.52,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.77,
+            "temperature.gpu": 38.0,
+            "utilization.gpu": 0.0
+          }
+        },
+        {
+          "rate": 389.05937237244774,
+          "elapsed_ms": 500.215576171875,
+          "launches": 354,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 83.08,
+            "temperature.gpu": 41.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 83.74,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.06715795780144,
+          "elapsed_ms": 500.20556640625,
+          "launches": 354,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 79.44,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.74,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.07105086732923,
+          "elapsed_ms": 500.2005615234375,
+          "launches": 354,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 81.84,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 84.94,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 45.0
+          }
+        },
+        {
+          "rate": 389.0728549249896,
+          "elapsed_ms": 500.1982421875,
+          "launches": 354,
+          "checked_values": 1048576,
+          "negative_pattern": true,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 83.72,
+            "temperature.gpu": 38.0,
+            "utilization.gpu": 55.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.69,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        },
+        {
+          "rate": 389.07672421033925,
+          "elapsed_ms": 500.1932678222656,
+          "launches": 354,
+          "checked_values": 1048576,
+          "negative_pattern": false,
+          "before": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 80.61,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          },
+          "after": {
+            "uuid": "GPU-00000000-0000-4000-8000-000000004090",
+            "pci.bus_id": "00000000:01:00.0",
+            "driver_version": "595.84",
+            "pstate": "P3",
+            "clocks.current.sm": 1500.0,
+            "clocks.current.memory": 5001.0,
+            "power.limit": 220.0,
+            "power.draw": 85.51,
+            "temperature.gpu": 40.0,
+            "utilization.gpu": 100.0
+          }
+        }
+      ],
+      "operations_per_launch": 549755813888,
+      "ptx_sha256": "4b163f1a35d2ee00a77c9791b8440060f82b7bcd8b488d8bb04410636f0ab2f6",
+      "function_attributes": {
+        "local_bytes": 0,
+        "registers_per_thread": 44,
+        "virtual_architecture": 89,
+        "binary_architecture": 89
+      }
+    }
+  }
+}
