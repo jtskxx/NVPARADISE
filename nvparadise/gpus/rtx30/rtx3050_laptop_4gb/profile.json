@@ -1,0 +1,15 @@
+{
+  "efi": {
+    "25a2": {
+      "name": "RTX 3050 Laptop 4 GB",
+      "family": "ampere",
+      "platform_profile": "timi-a7r-dgpu-direct",
+      "subsystem": "1d72:2101",
+      "bios_version": "RMGTG6T0P0704",
+      "sys_vendor": "TIMI",
+      "product_name": "A7R",
+      "board_name": "TM2101",
+      "platform_note": "TIMI A7R / Redmi G 2021, dGPU-direct mode; operator must confirm display routing"
+    }
+  }
+}

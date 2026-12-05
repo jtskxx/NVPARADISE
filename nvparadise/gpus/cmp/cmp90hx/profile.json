@@ -1,0 +1,23 @@
+{
+  "cmp_driver": {
+    "name": "CMP 90HX",
+    "device": "220d",
+    "versions": [
+      "610.43.03"
+    ],
+    "subsystems": [
+      "10de:1555"
+    ],
+    "features": [
+      "Compute/Tensor"
+    ],
+    "markers": [
+      "CMP90_STOCKFLOW_REJOIN14",
+      "CMP90_STOCKFLOW_REJOIN15"
+    ],
+    "evidence": "Hardware qualification pending"
+  },
+  "peer_ids": [
+    "220d"
+  ]
+}

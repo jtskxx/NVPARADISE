@@ -1,0 +1,53 @@
+{
+ "tensor": {
+  "name": "GeForce RTX 4070 Laptop GPU",
+  "device_ids": [
+   "2820",
+   "2860"
+  ],
+  "evidence": "MSI Katana 15 B13VGK and ASUS ROG Zephyrus G16 GA605WI reports; exact platform checks and NVParadise hardware qualification pending",
+  "backend": "ada_laptop",
+  "manual_only": true
+ },
+ "platforms": {
+  "2820": {
+   "model": "MSI Katana 15 B13VGK",
+   "vbios": "95.06.15.40.2E"
+  },
+  "2860": {
+   "model": "ASUS ROG Zephyrus G16 GA605WI",
+   "subsystem": "1043:1e83"
+  }
+ },
+ "reports": [
+  {
+   "platform": "MSI Katana 15 B13VGK",
+   "device": "2820",
+   "vbios": "95.06.15.40.2E",
+   "driver": "580.178.04",
+   "power_limit_w": 80,
+   "bf16_tflops": {
+    "before": 36.69,
+    "after": 51.92
+   },
+   "fp16_tflops": {
+    "before": 35.71,
+    "after": 51.23
+   }
+  },
+  {
+   "platform": "ASUS ROG Zephyrus G16 GA605WI",
+   "device": "2860",
+   "subsystem": "1043:1e83",
+   "driver": "580.178.04",
+   "bf16_tflops": {
+    "before": 40.51,
+    "after": 75.6
+   },
+   "fp16_tflops": {
+    "before": 41.97,
+    "after": 63.81
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4060",
+    "device_ids": [
+      "2882"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  },
+  "efi": {
+    "2882": {
+      "name": "RTX 4060",
+      "family": "ada"
+    }
+  }
+}

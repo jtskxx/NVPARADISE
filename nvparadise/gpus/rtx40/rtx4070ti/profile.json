@@ -1,0 +1,10 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4070 Ti",
+    "device_ids": [
+      "2782"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3060 Ti",
+    "device_ids": [
+      "2486",
+      "2489",
+      "2414"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  },
+  "efi": {
+    "2489": {
+      "name": "RTX 3060 Ti LHR",
+      "family": "ampere"
+    }
+  }
+}

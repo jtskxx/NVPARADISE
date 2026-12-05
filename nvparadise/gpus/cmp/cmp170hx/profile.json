@@ -1,0 +1,31 @@
+{
+  "cmp_driver": {
+    "name": "CMP 170HX 10 GB",
+    "device": "2082",
+    "versions": [
+      "610.43.02",
+      "610.43.03",
+      "610.57.04"
+    ],
+    "subsystems": [],
+    "features": [
+      "Compute/Tensor",
+      "memory",
+      "PCIe Gen2",
+      "ReBAR",
+      "audited SM tuning",
+      "ECC (opt-in)"
+    ],
+    "markers": [
+      "SM-RECONFIG",
+      "recoveredTPC",
+      "NVPARADISE: CMP P2P",
+      "NVreg_NVParadiseP2P",
+      "NVreg_NVParadiseECC"
+    ],
+    "evidence": "Hardware qualification pending"
+  },
+  "ga100_ids": [
+    "2082"
+  ]
+}

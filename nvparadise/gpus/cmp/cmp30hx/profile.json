@@ -1,0 +1,8 @@
+{
+  "research": {
+    "name": "CMP 30HX (TU116)",
+    "device_ids": [],
+    "installable": false,
+    "reason": "No Tensor cores; public PCIe modifications are not integrated"
+  }
+}

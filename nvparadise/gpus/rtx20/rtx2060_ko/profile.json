@@ -1,0 +1,8 @@
+{
+  "efi": {
+    "1e89": {
+      "name": "RTX 2060 KO (TU104)",
+      "family": "turing"
+    }
+  }
+}

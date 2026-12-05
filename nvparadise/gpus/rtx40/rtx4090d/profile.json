@@ -1,0 +1,10 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4090 D",
+    "device_ids": [
+      "2685"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  }
+}

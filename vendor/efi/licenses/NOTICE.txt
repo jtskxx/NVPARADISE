@@ -1,0 +1,29 @@
+NVParadise optional EFI media, nv-uefi-unlocker v2.1.11
+
+Loader and asset generator: physicsdolphin/nv-uefi-unlocker, GPL-2.0-only.
+Exact source revision: a06aecf1bfdf9ded45e6c3e0658c6e4d1daa6bc3.
+Corresponding upstream source is included under sources/.
+Official release: https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.1.11
+
+NVIDIA source-derived booter, boot descriptors and scrubber: original source
+notices and license in NVIDIA-source-COPYING.txt; unmodified input source
+archive retained in NVParadise build-inputs/efi/inputs/.
+NVIDIA GSP firmware sections remain NVIDIA property, subject to the separately
+included NVIDIA-driver-license.txt. They are locally extracted from the pinned
+610.43.03 driver package. This local generation does not relicense firmware
+under the GPL or establish redistribution permission for extracted sections.
+Upstream instructs users to regenerate NVIDIA assets locally. Keep generated
+media local unless you independently establish permission to redistribute it.
+
+Turing boot image: exact first 24576 bytes of cmp50hx-unlock gsp_rm_boot_dbg.bin,
+upstream commit 439823fad62f38b2eb45a15eda5562f9233b7c31. Its provenance record
+attributes it to CMP40HX-Unlock under MIT; both upstream project license texts
+are preserved here, without representing that they relicense NVIDIA firmware.
+
+This is a locally generated boot-media input, not an official upstream release.
+It does not include an auto-run arming marker or a PCI target marker. NVParadise
+adds a mandatory explicit tx-select-bdf.txt when preparing each target.
+The loader defaults to processing all supported NVIDIA GPUs without that
+marker: do not remove it. The selected PCI address must still identify the
+intended card in the UEFI environment. No VBIOS/ROM flash, ESP install or
+BootOrder mutation is performed by this asset generation.

@@ -1,0 +1,21 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4060 Ti",
+    "device_ids": [
+      "2803",
+      "2805"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  },
+  "efi": {
+    "2803": {
+      "name": "RTX 4060 Ti 8 GB",
+      "family": "ada"
+    },
+    "2805": {
+      "name": "RTX 4060 Ti 16 GB",
+      "family": "ada"
+    }
+  }
+}

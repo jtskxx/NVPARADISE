@@ -1,0 +1,16 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4080",
+    "device_ids": [
+      "2704"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  },
+  "efi": {
+    "2704": {
+      "name": "RTX 4080",
+      "family": "ada"
+    }
+  }
+}

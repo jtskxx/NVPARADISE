@@ -1,0 +1,16 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3080 Ti",
+    "device_ids": [
+      "2208"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  },
+  "efi": {
+    "2208": {
+      "name": "RTX 3080 Ti",
+      "family": "ampere"
+    }
+  }
+}

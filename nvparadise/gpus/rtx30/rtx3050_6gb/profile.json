@@ -1,0 +1,10 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3050 6GB",
+    "device_ids": [
+      "2584"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  }
+}

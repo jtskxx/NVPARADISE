@@ -1,0 +1,11 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3070",
+    "device_ids": [
+      "2484",
+      "2488"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  }
+}

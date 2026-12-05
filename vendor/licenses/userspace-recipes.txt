@@ -1,0 +1,36 @@
+NVParadise userspace recipes
+
+CMP 40HX Vulkan emitter/MME validation is adapted from:
+https://github.com/Cyridd/cmpunlocker/blob/1c94f8ee3880a80434dd10518ad99ebffc81a63b/cmp_glcore_patch/patch_glcore.cpp
+
+MIT License
+
+Copyright (c) 2026 Cyridd
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+NVENC and NvFBC factual driver-version/byte-signature mappings were inspected at:
+https://github.com/keylase/nvidia-patch/blob/7f30a61d159fa4c9644a7bf9d71a679c07062f5f/patch.sh
+https://github.com/keylase/nvidia-patch/blob/7f30a61d159fa4c9644a7bf9d71a679c07062f5f/patch-fbc.sh
+No explicit upstream license was present at that revision. The upstream shell scripts
+are not bundled or executed. NVParadise implements its own local-copy adapter.
+
+NVIDIA driver libraries are proprietary and are not included. Generated copies
+retain the applicable NVIDIA license; this notice does not relicense them.

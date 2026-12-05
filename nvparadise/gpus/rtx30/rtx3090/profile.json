@@ -1,0 +1,16 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3090",
+    "device_ids": [
+      "2204"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  },
+  "efi": {
+    "2204": {
+      "name": "RTX 3090",
+      "family": "ampere"
+    }
+  }
+}

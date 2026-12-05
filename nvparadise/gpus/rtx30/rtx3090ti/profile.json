@@ -1,0 +1,10 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3090 Ti",
+    "device_ids": [
+      "2203"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4070 Ti SUPER",
+    "device_ids": [
+      "2705",
+      "2689"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  },
+  "efi": {
+    "2705": {
+      "name": "RTX 4070 Ti SUPER",
+      "family": "ada"
+    }
+  }
+}

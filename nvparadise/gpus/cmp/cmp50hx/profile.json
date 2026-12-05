@@ -1,0 +1,32 @@
+{
+  "cmp_driver": {
+    "name": "CMP 50HX",
+    "device": "1e09",
+    "versions": [
+      "610.43.03"
+    ],
+    "subsystems": [
+      "10de:1554",
+      "1462:371f"
+    ],
+    "features": [
+      "Compute/Tensor",
+      "RT core count reporting",
+      "PCIe Gen2",
+      "ReBAR",
+      "PLX Gen2 (opt-in)"
+    ],
+    "markers": [
+      "CMP50_STOCKFLOW",
+      "CMP50_GSP_READY",
+      "CMP50_GEN2",
+      "CMP50_REBAR",
+      "CMP50_PLX_GEN2",
+      "NVreg_NVParadiseCmp50PlxGen2"
+    ],
+    "evidence": "Hardware qualification pending"
+  },
+  "peer_ids": [
+    "1e09"
+  ]
+}

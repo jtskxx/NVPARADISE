@@ -1,0 +1,10 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 2080",
+    "device_ids": [
+      "1e87"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "turing"
+  }
+}

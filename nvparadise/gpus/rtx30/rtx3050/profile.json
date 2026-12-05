@@ -1,0 +1,11 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3050 (GA106)",
+    "device_ids": [
+      "2507",
+      "2508"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "benchmark_platform": {
+    "name": "ASUS Zenbook UX6404VV (RTX 4060 Laptop)",
+    "device": "28a0",
+    "subsystem": "1043:3068",
+    "dmi_vendors": ["ASUS", "ASUSTeK COMPUTER INC."],
+    "dmi_model": "UX6404VV"
+  },
+  "research": {
+    "name": "ASUS Zenbook UX6404VV RTX 4060 Laptop",
+    "device_ids": ["28a0"],
+    "installable": false,
+    "reason": "Exact ASUS board is recognized for stock Tensor benchmarking. Tensor activation has not been qualified."
+  }
+}

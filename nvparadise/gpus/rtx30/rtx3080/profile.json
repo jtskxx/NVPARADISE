@@ -1,0 +1,25 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3080",
+    "device_ids": [
+      "2206",
+      "220a",
+      "2216"
+    ],
+    "evidence": "Tested on one 2206 10 GB board; other variants need validation",
+    "backend": "ampere"
+  },
+  "efi": {
+    "2206": {
+      "name": "RTX 3080 10 GB",
+      "family": "ampere"
+    },
+    "2216": {
+      "name": "RTX 3080 LHR",
+      "family": "ampere"
+    }
+  },
+  "peer_ids": [
+    "2206"
+  ]
+}

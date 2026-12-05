@@ -1,0 +1,16 @@
+{
+  "inventory_names": {
+    "20c2": "CMP 170HX 8 GB"
+  },
+  "ga100_ids": [
+    "20c2"
+  ],
+  "research": {
+    "name": "CMP 170HX 8 GB",
+    "device_ids": [
+      "20c2"
+    ],
+    "installable": false,
+    "reason": "No maintained 8 GB profile; the 10 GB SM/memory profile must not be used"
+  }
+}

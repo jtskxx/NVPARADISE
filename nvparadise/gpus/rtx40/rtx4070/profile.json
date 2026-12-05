@@ -1,0 +1,17 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4070",
+    "device_ids": [
+      "2786",
+      "2709"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ada"
+  },
+  "efi": {
+    "2709": {
+      "name": "RTX 4070 (AD103)",
+      "family": "ada"
+    }
+  }
+}

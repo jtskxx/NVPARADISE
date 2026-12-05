@@ -1,0 +1,15 @@
+{
+  "tensor": {
+    "name": "RTX 3070 Ti Laptop (HP Omen 16-k0620ng)",
+    "device_ids": [
+      "24e0"
+    ],
+    "evidence": "HP Omen 16-k0620ng: paired upstream FP16/BF16/TF32 results; exact subsystem/VBIOS and manual platform qualification required",
+    "backend": "mobile",
+    "manual_only": true
+  },
+  "platform": {
+    "subsystem": "103c:8a4c",
+    "vbios": "94.04.7C.00.10"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4090",
+    "device_ids": [
+      "2684"
+    ],
+    "evidence": "Tested on one 2684 board; other variants need validation",
+    "backend": "ada"
+  },
+  "efi": {
+    "2684": {
+      "name": "RTX 4090",
+      "family": "ada"
+    }
+  },
+  "peer_ids": [
+    "2684"
+  ]
+}

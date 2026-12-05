@@ -1,0 +1,24 @@
+{
+  "cmp_driver": {
+    "name": "CMP 40HX",
+    "device": "1f0b",
+    "versions": [
+      "610.57.04"
+    ],
+    "subsystems": [],
+    "features": [
+      "Compute/Tensor",
+      "PCIe Gen2",
+      "ReBAR"
+    ],
+    "markers": [
+      "CMP40_COMPUTE_UNLOCK",
+      "CMP40_PCIE_GEN2_V2",
+      "CMP40_REBAR"
+    ],
+    "evidence": "Hardware qualification pending"
+  },
+  "peer_ids": [
+    "1f0b"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3060",
+    "device_ids": [
+      "2503",
+      "2504",
+      "2487"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  }
+}

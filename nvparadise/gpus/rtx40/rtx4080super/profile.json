@@ -1,0 +1,16 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 4080 SUPER",
+    "device_ids": [
+      "2702"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ad103"
+  },
+  "efi": {
+    "2702": {
+      "name": "RTX 4080 SUPER",
+      "family": "ada"
+    }
+  }
+}

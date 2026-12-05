@@ -1,0 +1,9 @@
+{
+  "description": "A100 diagnostic identities, including externally provisioned cards.",
+  "ga100_ids": [
+    "20b0",
+    "20b2",
+    "20b5",
+    "20f1"
+  ]
+}

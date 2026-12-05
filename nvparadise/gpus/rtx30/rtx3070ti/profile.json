@@ -1,0 +1,16 @@
+{
+  "tensor": {
+    "name": "GeForce RTX 3070 Ti",
+    "device_ids": [
+      "2482"
+    ],
+    "evidence": "Hardware qualification pending",
+    "backend": "ampere"
+  },
+  "efi": {
+    "2482": {
+      "name": "RTX 3070 Ti",
+      "family": "ampere"
+    }
+  }
+}
